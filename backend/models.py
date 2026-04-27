@@ -48,6 +48,18 @@ def load_data():
                     next_room_id = max(int(rid) for rid in rooms_db.keys()) + 1
             for room_id in rooms_db.keys():
                 online_players[room_id] = []
+                room = rooms_db[room_id]
+                if room and 'pixels' in room:
+                    pixels_updated = 0
+                    for pixel in room['pixels']:
+                        if 'modifiedAt' not in pixel:
+                            pixel['modifiedAt'] = 0
+                            pixels_updated += 1
+                        if 'modifiedBy' not in pixel:
+                            pixel['modifiedBy'] = None
+                            pixels_updated += 1
+                    if pixels_updated > 0:
+                        print(f"[Models] Updated {pixels_updated} pixels in room {room_id} for backward compatibility")
         except (json.JSONDecodeError, ValueError) as e:
             print(f"[Warning] Failed to load rooms.json: {e}, starting with empty database")
             rooms_db = {}

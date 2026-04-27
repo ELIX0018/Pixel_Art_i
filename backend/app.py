@@ -117,6 +117,24 @@ def get_room(room_id):
     print(f"[API] Get room {room_id}: players={len(players)}")
     return jsonify(room), 200
 
+@app.route('/api/rooms/<room_id>/state', methods=['GET'])
+def get_room_state(room_id):
+    room_id = str(room_id)
+    if room_id not in rooms_db:
+        return jsonify({'message': '房间不存在'}), 404
+    
+    room = rooms_db[room_id]
+    players = get_room_players(room_id)
+    pixel_counts = get_room_pixel_counts(room_id)
+    
+    return jsonify({
+        'roomId': room_id,
+        'pixels': room.get('pixels', []),
+        'players': players,
+        'pixelCounts': pixel_counts,
+        'timestamp': int(datetime.now().timestamp() * 1000)
+    }), 200
+
 @app.route('/api/rooms/<room_id>/join', methods=['POST'])
 def join_room_api(room_id):
     data = request.get_json()
@@ -298,30 +316,31 @@ def on_pixel_update(data):
                 current_timestamp = current_pixel.get('modifiedAt', 0)
                 
                 if timestamp >= current_timestamp:
+                    user_id_str = str(user_id) if user_id else None
                     pixels[pixel_index] = {
                         'color': pixel['color'],
                         'shape': pixel['shape'],
                         'modifiedAt': timestamp,
-                        'modifiedBy': user_id
+                        'modifiedBy': user_id_str
                     }
                     room['pixels'] = pixels
                     save_data()
                     
                     new_count = 0
-                    if user_id:
-                        new_count = increment_player_pixel_count(room_id, user_id)
+                    if user_id_str:
+                        new_count = increment_player_pixel_count(room_id, user_id_str)
                     
-                    print(f"[SocketIO] Pixel {pixel_index} updated in room {room_id} by {user_id}, timestamp: {timestamp}, count: {new_count}")
+                    print(f"[SocketIO] Pixel {pixel_index} updated in room {room_id} by {user_id_str}, timestamp: {timestamp}, count: {new_count}")
                     
                     emit('pixel_update', {
                         'pixelIndex': pixel_index,
                         'pixel': pixels[pixel_index],
-                        'userId': user_id
+                        'userId': user_id_str
                     }, room=room_id, skip_sid=request.sid)
                     
-                    if user_id:
+                    if user_id_str:
                         emit('pixel_count_update', {
-                            'userId': user_id,
+                            'userId': user_id_str,
                             'count': new_count
                         }, room=room_id)
                 else:

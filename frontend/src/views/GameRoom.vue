@@ -45,7 +45,7 @@
             >
               <div class="user-color" :style="{ backgroundColor: getPlayerColor(player.id) }"></div>
               <span class="username">{{ player.username }}</span>
-              <span class="pixel-count" title="已修改色块数">{{ pixelCounts[player.id] || 0 }}</span>
+              <span class="pixel-count" title="已修改色块数">{{ pixelCounts[String(player.id)] || 0 }}</span>
               <span v-if="player.id === currentUser?.id" class="you">(你)</span>
             </div>
           </div>
@@ -223,11 +223,18 @@ export default {
           for (let i = 0; i < totalPixels; i++) {
             this.pixels.push({
               color: '#e8e8e8',
-              shape: 'rounded'
+              shape: 'rounded',
+              modifiedAt: 0,
+              modifiedBy: null
             })
           }
         } else {
-          this.pixels = [...this.room.pixels]
+          this.pixels = this.room.pixels.map(pixel => ({
+            color: pixel.color || '#e8e8e8',
+            shape: pixel.shape || 'rounded',
+            modifiedAt: pixel.modifiedAt || 0,
+            modifiedBy: pixel.modifiedBy || null
+          }))
         }
       } catch (err) {
         console.error('加载房间失败:', err)
@@ -363,6 +370,15 @@ export default {
       
       if (oldColor !== this.selectedColor || oldShape !== this.selectedShape) {
         this.sendPixelUpdate(pixel.index, timestamp)
+        
+        if (this.currentUser?.id) {
+          const userId = String(this.currentUser.id)
+          const currentCount = this.pixelCounts[userId] || 0
+          this.pixelCounts = {
+            ...this.pixelCounts,
+            [userId]: currentCount + 1
+          }
+        }
       }
       
       this.drawCanvas()
@@ -469,17 +485,68 @@ export default {
       }, 1000)
     },
     async syncWithServer() {
-      const currentHash = JSON.stringify(this.pixels)
-      if (currentHash === this.lastPixelsHash) return
-      
-      this.lastPixelsHash = currentHash
-      
       try {
         const roomId = this.$route.params.id
-        await axios.put(`/api/rooms/${roomId}/sync`, {
-          pixels: this.pixels,
-          userId: this.currentUser?.id
-        })
+        
+        const response = await axios.get(`/api/rooms/${roomId}/state`)
+        const serverState = response.data
+        
+        if (serverState.pixels && serverState.pixels.length === this.pixels.length) {
+          let hasChanges = false
+          const currentTime = Date.now()
+          
+          for (let i = 0; i < this.pixels.length; i++) {
+            const localPixel = this.pixels[i]
+            const serverPixel = serverState.pixels[i]
+            
+            const localTimestamp = localPixel?.modifiedAt || 0
+            const serverTimestamp = serverPixel?.modifiedAt || 0
+            
+            if (serverTimestamp > localTimestamp) {
+              this.pixels[i] = { ...serverPixel }
+              hasChanges = true
+            }
+          }
+          
+          if (hasChanges) {
+            this.drawCanvas()
+          }
+        }
+        
+        if (serverState.pixelCounts) {
+          this.pixelCounts = { ...serverState.pixelCounts }
+        }
+        
+        if (serverState.players) {
+          this.room.players = [...serverState.players]
+          this.initPlayerColors()
+        }
+        
+        const localModifiedPixels = []
+        for (let i = 0; i < this.pixels.length; i++) {
+          const localPixel = this.pixels[i]
+          const serverPixel = serverState.pixels?.[i]
+          
+          const localTimestamp = localPixel?.modifiedAt || 0
+          const serverTimestamp = serverPixel?.modifiedAt || 0
+          
+          if (localTimestamp > serverTimestamp) {
+            localModifiedPixels.push({
+              index: i,
+              pixel: localPixel
+            })
+          }
+        }
+        
+        if (localModifiedPixels.length > 0) {
+          console.log(`[Sync] Pushing ${localModifiedPixels.length} local updates to server`)
+          for (const item of localModifiedPixels) {
+            this.sendPixelUpdate(item.index, item.pixel.modifiedAt)
+          }
+        }
+        
+        this.lastPixelsHash = JSON.stringify(this.pixels)
+        
       } catch (err) {
         console.error('同步失败:', err)
       }
