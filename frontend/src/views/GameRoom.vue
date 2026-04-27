@@ -6,7 +6,17 @@
         <span class="room-size">{{ room?.width }} x {{ room?.height }}</span>
       </div>
       <div class="actions">
+        <button @click="exportJSON" class="action-btn">导出JSON</button>
+        <button @click="triggerImport" class="action-btn">导入JSON</button>
+        <button @click="exportImage" class="action-btn">导出图片</button>
         <button @click="leaveRoom" class="leave-btn">离开房间</button>
+        <input 
+          type="file" 
+          ref="importFileInput" 
+          accept=".json" 
+          @change="importJSON" 
+          style="display: none" 
+        />
       </div>
     </header>
 
@@ -34,7 +44,8 @@
               :class="{ active: player.id === currentUser?.id }"
             >
               <div class="user-color" :style="{ backgroundColor: getPlayerColor(player.id) }"></div>
-              <span>{{ player.username }}</span>
+              <span class="username">{{ player.username }}</span>
+              <span class="pixel-count" title="已修改色块数">{{ pixelCounts[String(player.id)] || 0 }}</span>
               <span v-if="player.id === currentUser?.id" class="you">(你)</span>
             </div>
           </div>
@@ -125,7 +136,8 @@ export default {
       socket: null,
       syncInterval: null,
       lastPixelsHash: '',
-      playerColors: {}
+      playerColors: {},
+      pixelCounts: {}
     }
   },
   computed: {
@@ -211,11 +223,18 @@ export default {
           for (let i = 0; i < totalPixels; i++) {
             this.pixels.push({
               color: '#e8e8e8',
-              shape: 'rounded'
+              shape: 'rounded',
+              modifiedAt: 0,
+              modifiedBy: null
             })
           }
         } else {
-          this.pixels = [...this.room.pixels]
+          this.pixels = this.room.pixels.map(pixel => ({
+            color: pixel.color || '#e8e8e8',
+            shape: pixel.shape || 'rounded',
+            modifiedAt: pixel.modifiedAt || 0,
+            modifiedBy: pixel.modifiedBy || null
+          }))
         }
       } catch (err) {
         console.error('加载房间失败:', err)
@@ -341,13 +360,25 @@ export default {
       const oldColor = this.pixels[pixel.index]?.color
       const oldShape = this.pixels[pixel.index]?.shape
       
+      const timestamp = Date.now()
       this.pixels[pixel.index] = {
         color: this.selectedColor,
-        shape: this.selectedShape
+        shape: this.selectedShape,
+        modifiedAt: timestamp,
+        modifiedBy: this.currentUser?.id
       }
       
       if (oldColor !== this.selectedColor || oldShape !== this.selectedShape) {
-        this.sendPixelUpdate(pixel.index)
+        this.sendPixelUpdate(pixel.index, timestamp)
+        
+        if (this.currentUser?.id) {
+          const userId = String(this.currentUser.id)
+          const currentCount = this.pixelCounts[userId] || 0
+          this.pixelCounts = {
+            ...this.pixelCounts,
+            [userId]: currentCount + 1
+          }
+        }
       }
       
       this.drawCanvas()
@@ -389,12 +420,30 @@ export default {
           this.room.players = [...data.players]
           this.initPlayerColors()
         }
+        if (data.pixelCounts) {
+          this.pixelCounts = { ...data.pixelCounts }
+        }
       })
       
       this.socket.on('pixel_update', (data) => {
         if (data.pixelIndex !== undefined && data.pixel) {
-          this.pixels[data.pixelIndex] = { ...data.pixel }
-          this.drawCanvas()
+          const currentPixel = this.pixels[data.pixelIndex]
+          const currentTimestamp = currentPixel?.modifiedAt || 0
+          const newTimestamp = data.pixel?.modifiedAt || 0
+          
+          if (newTimestamp >= currentTimestamp) {
+            this.pixels[data.pixelIndex] = { ...data.pixel }
+            this.drawCanvas()
+          }
+        }
+      })
+      
+      this.socket.on('pixel_count_update', (data) => {
+        if (data.userId !== undefined && data.count !== undefined) {
+          this.pixelCounts = {
+            ...this.pixelCounts,
+            [data.userId]: data.count
+          }
         }
       })
       
@@ -419,12 +468,14 @@ export default {
         console.error('Socket.IO连接错误:', error)
       })
     },
-    sendPixelUpdate(pixelIndex) {
+    sendPixelUpdate(pixelIndex, timestamp) {
       if (this.socket && this.socket.connected) {
         this.socket.emit('pixel_update', {
           roomId: this.$route.params.id,
           pixelIndex: pixelIndex,
-          pixel: this.pixels[pixelIndex]
+          pixel: this.pixels[pixelIndex],
+          timestamp: timestamp,
+          userId: this.currentUser?.id
         })
       }
     },
@@ -434,16 +485,70 @@ export default {
       }, 1000)
     },
     async syncWithServer() {
-      const currentHash = JSON.stringify(this.pixels)
-      if (currentHash === this.lastPixelsHash) return
-      
-      this.lastPixelsHash = currentHash
-      
       try {
         const roomId = this.$route.params.id
-        await axios.put(`/api/rooms/${roomId}/sync`, {
-          pixels: this.pixels
-        })
+        
+        const response = await axios.get(`/api/rooms/${roomId}/state`)
+        const serverState = response.data
+        
+        if (serverState.pixels && serverState.pixels.length === this.pixels.length) {
+          let hasChanges = false
+          
+          for (let i = 0; i < this.pixels.length; i++) {
+            const localPixel = this.pixels[i]
+            const serverPixel = serverState.pixels[i]
+            
+            const localTimestamp = localPixel?.modifiedAt || 0
+            const serverTimestamp = serverPixel?.modifiedAt || 0
+            
+            if (serverTimestamp > localTimestamp) {
+              this.pixels[i] = { ...serverPixel }
+              hasChanges = true
+            }
+          }
+          
+          if (hasChanges) {
+            this.drawCanvas()
+          }
+        }
+        
+        if (serverState.pixelCounts) {
+          this.pixelCounts = { ...serverState.pixelCounts }
+        }
+        
+        if (serverState.players) {
+          this.room.players = [...serverState.players]
+          this.initPlayerColors()
+        }
+        
+        let hasLocalUpdates = false
+        for (let i = 0; i < this.pixels.length; i++) {
+          const localPixel = this.pixels[i]
+          const serverPixel = serverState.pixels?.[i]
+          
+          const localTimestamp = localPixel?.modifiedAt || 0
+          const serverTimestamp = serverPixel?.modifiedAt || 0
+          
+          if (localTimestamp > serverTimestamp) {
+            hasLocalUpdates = true
+            break
+          }
+        }
+        
+        if (hasLocalUpdates) {
+          console.log(`[Sync] Pushing local updates to server via HTTP`)
+          const syncResponse = await axios.put(`/api/rooms/${roomId}/sync`, {
+            pixels: this.pixels,
+            userId: this.currentUser?.id
+          })
+          
+          if (syncResponse.data && syncResponse.data.updatedCount > 0) {
+            console.log(`[Sync] Server updated ${syncResponse.data.updatedCount} pixels`)
+          }
+        }
+        
+        this.lastPixelsHash = JSON.stringify(this.pixels)
+        
       } catch (err) {
         console.error('同步失败:', err)
       }
@@ -470,6 +575,158 @@ export default {
       }
       
       this.$router.push('/rooms')
+    },
+    async exportJSON() {
+      try {
+        const roomId = this.$route.params.id
+        const response = await axios.get(`/api/rooms/${roomId}/export/json`)
+        
+        const exportData = response.data
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' })
+        const url = URL.createObjectURL(blob)
+        
+        const link = document.createElement('a')
+        link.href = url
+        link.download = `${this.room?.name || 'pixel-art'}_${Date.now()}.json`
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+        URL.revokeObjectURL(url)
+        
+        console.log('JSON导出成功')
+      } catch (err) {
+        console.error('JSON导出失败:', err)
+        alert('导出失败: ' + (err.response?.data?.message || err.message))
+      }
+    },
+    triggerImport() {
+      this.$refs.importFileInput.click()
+    },
+    async importJSON(event) {
+      const file = event.target.files[0]
+      if (!file) return
+      
+      try {
+        const text = await file.text()
+        const data = JSON.parse(text)
+        
+        if (!data.pixels || !Array.isArray(data.pixels)) {
+          throw new Error('无效的JSON格式: 缺少pixels数组')
+        }
+        
+        const roomId = this.$route.params.id
+        const response = await axios.post(`/api/rooms/${roomId}/import/json`, {
+          ...data,
+          userId: this.currentUser?.id
+        })
+        
+        this.pixels = data.pixels.map(pixel => ({
+          color: pixel.color,
+          shape: pixel.shape,
+          modifiedAt: Date.now(),
+          modifiedBy: this.currentUser?.id
+        }))
+        
+        this.lastPixelsHash = JSON.stringify(this.pixels)
+        this.drawCanvas()
+        
+        alert(`导入成功! 共导入 ${response.data.importedCount} 个像素`)
+        console.log('JSON导入成功:', response.data)
+      } catch (err) {
+        console.error('JSON导入失败:', err)
+        alert('导入失败: ' + (err.response?.data?.message || err.message))
+      } finally {
+        event.target.value = ''
+      }
+    },
+    exportImage() {
+      if (!this.canvas || !this.room) return
+      
+      const exportCanvas = document.createElement('canvas')
+      const ctx = exportCanvas.getContext('2d')
+      
+      const pixelSize = this.room.pixelSize
+      const gap = this.gap
+      const totalGap = gap * 2
+      
+      exportCanvas.width = this.room.width * (pixelSize + gap) + totalGap
+      exportCanvas.height = this.room.height * (pixelSize + gap) + totalGap
+      
+      ctx.clearRect(0, 0, exportCanvas.width, exportCanvas.height)
+      
+      for (let y = 0; y < this.room.height; y++) {
+        for (let x = 0; x < this.room.width; x++) {
+          const index = y * this.room.width + x
+          const pixel = this.pixels[index] || { color: '#e8e8e8', shape: 'rounded' }
+          
+          const px = gap + x * (pixelSize + gap)
+          const py = gap + y * (pixelSize + gap)
+          
+          this.drawPixelToContext(ctx, px, py, pixelSize, pixel.color, pixel.shape)
+        }
+      }
+      
+      exportCanvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob)
+        const link = document.createElement('a')
+        link.href = url
+        link.download = `${this.room?.name || 'pixel-art'}_${Date.now()}.png`
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+        URL.revokeObjectURL(url)
+        
+        console.log('图片导出成功')
+      }, 'image/png')
+    },
+    drawPixelToContext(ctx, x, y, size, color, shape) {
+      ctx.fillStyle = color
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)'
+      ctx.lineWidth = 1
+      
+      const borderRadius = this.borderRadius
+      
+      switch (shape) {
+        case 'square':
+          ctx.fillRect(x, y, size, size)
+          ctx.strokeRect(x, y, size, size)
+          break
+          
+        case 'circle':
+          ctx.beginPath()
+          ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2)
+          ctx.fill()
+          ctx.stroke()
+          break
+          
+        case 'rounded':
+          const radius = Math.min(borderRadius, size / 4)
+          ctx.beginPath()
+          ctx.moveTo(x + radius, y)
+          ctx.lineTo(x + size - radius, y)
+          ctx.quadraticCurveTo(x + size, y, x + size, y + radius)
+          ctx.lineTo(x + size, y + size - radius)
+          ctx.quadraticCurveTo(x + size, y + size, x + size - radius, y + size)
+          ctx.lineTo(x + radius, y + size)
+          ctx.quadraticCurveTo(x, y + size, x, y + size - radius)
+          ctx.lineTo(x, y + radius)
+          ctx.quadraticCurveTo(x, y, x + radius, y)
+          ctx.closePath()
+          ctx.fill()
+          ctx.stroke()
+          break
+          
+        case 'diamond':
+          ctx.beginPath()
+          ctx.moveTo(x + size / 2, y)
+          ctx.lineTo(x + size, y + size / 2)
+          ctx.lineTo(x + size / 2, y + size)
+          ctx.lineTo(x, y + size / 2)
+          ctx.closePath()
+          ctx.fill()
+          ctx.stroke()
+          break
+      }
     }
   }
 }
@@ -511,6 +768,28 @@ export default {
   font-size: 14px;
 }
 
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.action-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
 .leave-btn {
   background: rgba(255, 255, 255, 0.2);
   color: white;
@@ -518,11 +797,12 @@ export default {
   padding: 8px 16px;
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s;
 }
 
 .leave-btn:hover {
   background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
 }
 
 .main-content {
@@ -597,15 +877,35 @@ export default {
   flex-shrink: 0;
 }
 
-.user-item span {
+.user-item .username {
   font-size: 14px;
   color: #333;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-item .pixel-count {
+  font-size: 12px;
+  color: #666;
+  background: #e8e8e8;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.user-item.active .pixel-count {
+  background: rgba(102, 126, 234, 0.2);
+  color: #667eea;
 }
 
 .user-item .you {
   color: #667eea;
   font-size: 12px;
-  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .color-picker {

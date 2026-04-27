@@ -11,16 +11,18 @@ ROOMS_FILE = os.path.join(BASE_DIR, 'rooms.json')
 users_db = {}
 rooms_db = {}
 online_players = {}
+player_pixel_counts = {}
 next_user_id = 1
 next_room_id = 1
 guest_counter = 0
 
 def load_data():
-    global users_db, rooms_db, online_players, next_user_id, next_room_id, guest_counter
+    global users_db, rooms_db, online_players, player_pixel_counts, next_user_id, next_room_id, guest_counter
     
     users_db = {}
     rooms_db = {}
     online_players = {}
+    player_pixel_counts = {}
     next_user_id = 1
     next_room_id = 1
     guest_counter = 0
@@ -47,6 +49,25 @@ def load_data():
                     next_room_id = max(int(rid) for rid in rooms_db.keys()) + 1
             for room_id in rooms_db.keys():
                 online_players[room_id] = []
+                room = rooms_db[room_id]
+                
+                if 'pixelCounts' in room:
+                    player_pixel_counts[room_id] = room['pixelCounts']
+                    print(f"[Models] Loaded pixel counts for room {room_id}: {room['pixelCounts']}")
+                else:
+                    player_pixel_counts[room_id] = {}
+                
+                if room and 'pixels' in room:
+                    pixels_updated = 0
+                    for pixel in room['pixels']:
+                        if 'modifiedAt' not in pixel:
+                            pixel['modifiedAt'] = 0
+                            pixels_updated += 1
+                        if 'modifiedBy' not in pixel:
+                            pixel['modifiedBy'] = None
+                            pixels_updated += 1
+                    if pixels_updated > 0:
+                        print(f"[Models] Updated {pixels_updated} pixels in room {room_id} for backward compatibility")
         except (json.JSONDecodeError, ValueError) as e:
             print(f"[Warning] Failed to load rooms.json: {e}, starting with empty database")
             rooms_db = {}
@@ -57,10 +78,14 @@ def save_data():
     with open(USERS_FILE, 'w', encoding='utf-8') as f:
         json.dump(users_db, f, ensure_ascii=False, indent=2)
     
+    for room_id in rooms_db.keys():
+        if room_id in player_pixel_counts:
+            rooms_db[room_id]['pixelCounts'] = player_pixel_counts[room_id]
+    
     with open(ROOMS_FILE, 'w', encoding='utf-8') as f:
         json.dump(rooms_db, f, ensure_ascii=False, indent=2)
     
-    print(f"[Models] Saved {len(users_db)} users, {len(rooms_db)} rooms")
+    print(f"[Models] Saved {len(users_db)} users, {len(rooms_db)} rooms, pixel counts: {player_pixel_counts}")
 
 def generate_guest_id():
     global guest_counter
@@ -143,6 +168,33 @@ def remove_player_from_room(room_id, user_id):
 def get_room_players(room_id):
     return online_players.get(str(room_id), [])
 
+def get_player_pixel_count(room_id, user_id):
+    room_id = str(room_id)
+    user_id = str(user_id)
+    if room_id not in player_pixel_counts:
+        return 0
+    return player_pixel_counts[room_id].get(user_id, 0)
+
+def increment_player_pixel_count(room_id, user_id):
+    room_id = str(room_id)
+    user_id = str(user_id)
+    if room_id not in player_pixel_counts:
+        player_pixel_counts[room_id] = {}
+    if user_id not in player_pixel_counts[room_id]:
+        player_pixel_counts[room_id][user_id] = 0
+    player_pixel_counts[room_id][user_id] += 1
+    return player_pixel_counts[room_id][user_id]
+
+def get_room_pixel_counts(room_id):
+    room_id = str(room_id)
+    return player_pixel_counts.get(room_id, {})
+
+def reset_player_pixel_count(room_id, user_id):
+    room_id = str(room_id)
+    user_id = str(user_id)
+    if room_id in player_pixel_counts and user_id in player_pixel_counts[room_id]:
+        player_pixel_counts[room_id][user_id] = 0
+
 class User:
     def __init__(self, id, username, password):
         self.id = str(id)
@@ -208,7 +260,9 @@ class Room:
         for _ in range(total_pixels):
             self.pixels.append({
                 'color': Config.DEFAULT_PIXEL_COLOR,
-                'shape': Config.DEFAULT_PIXEL_SHAPE
+                'shape': Config.DEFAULT_PIXEL_SHAPE,
+                'modifiedAt': 0,
+                'modifiedBy': None
             })
     
     def to_dict(self):
