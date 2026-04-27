@@ -17,11 +17,12 @@ next_room_id = 1
 guest_counter = 0
 
 def load_data():
-    global users_db, rooms_db, online_players, next_user_id, next_room_id, guest_counter
+    global users_db, rooms_db, online_players, player_pixel_counts, next_user_id, next_room_id, guest_counter
     
     users_db = {}
     rooms_db = {}
     online_players = {}
+    player_pixel_counts = {}
     next_user_id = 1
     next_room_id = 1
     guest_counter = 0
@@ -49,6 +50,13 @@ def load_data():
             for room_id in rooms_db.keys():
                 online_players[room_id] = []
                 room = rooms_db[room_id]
+                
+                if 'pixelCounts' in room:
+                    player_pixel_counts[room_id] = room['pixelCounts']
+                    print(f"[Models] Loaded pixel counts for room {room_id}: {room['pixelCounts']}")
+                else:
+                    player_pixel_counts[room_id] = {}
+                
                 if room and 'pixels' in room:
                     pixels_updated = 0
                     for pixel in room['pixels']:
@@ -70,10 +78,14 @@ def save_data():
     with open(USERS_FILE, 'w', encoding='utf-8') as f:
         json.dump(users_db, f, ensure_ascii=False, indent=2)
     
+    for room_id in rooms_db.keys():
+        if room_id in player_pixel_counts:
+            rooms_db[room_id]['pixelCounts'] = player_pixel_counts[room_id]
+    
     with open(ROOMS_FILE, 'w', encoding='utf-8') as f:
         json.dump(rooms_db, f, ensure_ascii=False, indent=2)
     
-    print(f"[Models] Saved {len(users_db)} users, {len(rooms_db)} rooms")
+    print(f"[Models] Saved {len(users_db)} users, {len(rooms_db)} rooms, pixel counts: {player_pixel_counts}")
 
 def generate_guest_id():
     global guest_counter

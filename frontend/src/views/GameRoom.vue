@@ -493,7 +493,6 @@ export default {
         
         if (serverState.pixels && serverState.pixels.length === this.pixels.length) {
           let hasChanges = false
-          const currentTime = Date.now()
           
           for (let i = 0; i < this.pixels.length; i++) {
             const localPixel = this.pixels[i]
@@ -522,7 +521,7 @@ export default {
           this.initPlayerColors()
         }
         
-        const localModifiedPixels = []
+        let hasLocalUpdates = false
         for (let i = 0; i < this.pixels.length; i++) {
           const localPixel = this.pixels[i]
           const serverPixel = serverState.pixels?.[i]
@@ -531,17 +530,20 @@ export default {
           const serverTimestamp = serverPixel?.modifiedAt || 0
           
           if (localTimestamp > serverTimestamp) {
-            localModifiedPixels.push({
-              index: i,
-              pixel: localPixel
-            })
+            hasLocalUpdates = true
+            break
           }
         }
         
-        if (localModifiedPixels.length > 0) {
-          console.log(`[Sync] Pushing ${localModifiedPixels.length} local updates to server`)
-          for (const item of localModifiedPixels) {
-            this.sendPixelUpdate(item.index, item.pixel.modifiedAt)
+        if (hasLocalUpdates) {
+          console.log(`[Sync] Pushing local updates to server via HTTP`)
+          const syncResponse = await axios.put(`/api/rooms/${roomId}/sync`, {
+            pixels: this.pixels,
+            userId: this.currentUser?.id
+          })
+          
+          if (syncResponse.data && syncResponse.data.updatedCount > 0) {
+            console.log(`[Sync] Server updated ${syncResponse.data.updatedCount} pixels`)
           }
         }
         

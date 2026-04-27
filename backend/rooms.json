@@ -154,9 +154,15 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#333333",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
+        "color": "#FFFFFF",
+        "shape": "circle",
+        "modifiedAt": 1777282329641,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#FFFFFF",
+        "shape": "circle",
+        "modifiedAt": 1777282330582,
         "modifiedBy": "1"
       },
       {
@@ -166,81 +172,15 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#FFC0CB",
-        "shape": "diamond",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
+        "modifiedAt": 1777282276607,
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#FF0000",
-        "shape": "diamond",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#FF0000",
-        "shape": "diamond",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#FF0000",
-        "shape": "diamond",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#FF0000",
-        "shape": "diamond",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
+        "modifiedAt": 1777282277132,
         "modifiedBy": "1"
       },
       {
@@ -298,9 +238,69 @@
         "modifiedBy": "1"
       },
       {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777282279931,
+        "modifiedBy": "1"
+      },
+      {
         "color": "#e8e8e8",
         "shape": "rounded",
         "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded",
+        "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded",
+        "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded",
+        "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded",
+        "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond",
+        "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond",
+        "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond",
+        "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond",
+        "modifiedAt": 1777278947301,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777282280181,
         "modifiedBy": "1"
       },
       {
@@ -352,15 +352,15 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
+        "modifiedAt": 1777282283346,
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
+        "modifiedAt": 1777282280742,
         "modifiedBy": "1"
       },
       {
@@ -412,9 +412,15 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
+        "modifiedAt": 1777282288955,
+        "modifiedBy": "1"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777282291383,
         "modifiedBy": "1"
       },
       {
@@ -460,16 +466,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777282315651,
+        "modifiedBy": "guest_1_ba616e02"
       },
       {
         "color": "#e8e8e8",
@@ -610,7 +610,11 @@
         "modifiedBy": "1"
       }
     ],
-    "created_at": "2026-04-27T11:40:55.851861"
+    "created_at": "2026-04-27T11:40:55.851861",
+    "pixelCounts": {
+      "1": 12,
+      "guest_1_ba616e02": 1
+    }
   },
   "2": {
     "id": "2",
@@ -6766,6 +6770,7 @@
         "modifiedBy": "1"
       }
     ],
-    "created_at": "2026-04-27T13:06:03.978161"
+    "created_at": "2026-04-27T13:06:03.978161",
+    "pixelCounts": {}
   }
 }

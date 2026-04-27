@@ -249,8 +249,23 @@ def sync_room(room_id):
         
         if updated_count > 0:
             room['pixels'] = current_pixels
+            
+            user_id_str = str(user_id) if user_id else None
+            if user_id_str:
+                for _ in range(updated_count):
+                    increment_player_pixel_count(room_id, user_id_str)
+                
+                new_count = get_player_pixel_count(room_id, user_id_str)
+                print(f"[API] Room {room_id} sync: {updated_count} pixels updated by {user_id_str}, new count: {new_count}")
+                
+                socketio.emit('pixel_count_update', {
+                    'userId': user_id_str,
+                    'count': new_count
+                }, room=room_id)
+            else:
+                print(f"[API] Room {room_id} sync: {updated_count} pixels updated (no user_id)")
+            
             save_data()
-            print(f"[API] Room {room_id} sync: {updated_count} pixels updated by {user_id}")
             
             socketio.emit('sync', {
                 'roomId': room_id,
