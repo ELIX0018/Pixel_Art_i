@@ -1,0 +1,4523 @@
+{
+  "1": {
+    "id": "1",
+    "name": "111",
+    "width": 10,
+    "height": 10,
+    "pixelSize": 24,
+    "creatorId": "1",
+    "status": "waiting",
+    "players": [],
+    "pixels": [
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#FFC0CB",
+        "shape": "diamond"
+      },
+      {
+        "color": "#FFC0CB",
+        "shape": "diamond"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#FF0000",
+        "shape": "diamond"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      }
+    ],
+    "created_at": "2026-04-27T11:40:55.851861"
+  },
+  "2": {
+    "id": "2",
+    "name": "111",
+    "width": 32,
+    "height": 32,
+    "pixelSize": 32,
+    "creatorId": "1",
+    "status": "waiting",
+    "pixels": [
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      },
+      {
+        "color": "#e8e8e8",
+        "shape": "rounded"
+      }
+    ],
+    "created_at": "2026-04-27T13:06:03.978161"
+  }
+}
