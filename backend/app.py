@@ -4,7 +4,9 @@ from flask_socketio import SocketIO, emit, join_room, leave_room
 from config import Config
 from models import User, Room, save_data, rooms_db
 from models import add_player_to_room, remove_player_from_room, get_room_players, get_room_with_players, generate_guest_id
+from models import get_player_pixel_count, increment_player_pixel_count, get_room_pixel_counts, reset_player_pixel_count
 import json
+from datetime import datetime
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -197,6 +199,7 @@ def leave_room_api(room_id):
 def sync_room(room_id):
     data = request.get_json()
     pixels = data.get('pixels')
+    user_id = data.get('userId')
     
     if pixels is None:
         return jsonify({'message': '需要像素数据'}), 400
@@ -209,17 +212,37 @@ def sync_room(room_id):
     current_pixels = room.get('pixels', [])
     
     if len(pixels) == len(current_pixels):
-        room['pixels'] = pixels
-        save_data()
+        updated_count = 0
+        current_time = int(datetime.now().timestamp() * 1000)
         
-        socketio.emit('sync', {
-            'roomId': room_id,
-            'pixels': pixels
-        }, room=room_id)
+        for i, pixel in enumerate(pixels):
+            current_pixel = current_pixels[i]
+            current_timestamp = current_pixel.get('modifiedAt', 0)
+            new_timestamp = pixel.get('modifiedAt', current_time)
+            
+            if new_timestamp > current_timestamp:
+                current_pixels[i] = {
+                    'color': pixel['color'],
+                    'shape': pixel['shape'],
+                    'modifiedAt': new_timestamp,
+                    'modifiedBy': user_id
+                }
+                updated_count += 1
+        
+        if updated_count > 0:
+            room['pixels'] = current_pixels
+            save_data()
+            print(f"[API] Room {room_id} sync: {updated_count} pixels updated by {user_id}")
+            
+            socketio.emit('sync', {
+                'roomId': room_id,
+                'pixels': current_pixels
+            }, room=room_id)
         
         return jsonify({
             'success': True,
-            'message': '同步成功'
+            'message': '同步成功',
+            'updatedCount': updated_count
         }), 200
     
     return jsonify({'message': '同步失败'}), 400
@@ -240,10 +263,12 @@ def on_join(data):
         room = get_room_with_players(room_id)
         if room:
             players = room.get('players', [])
+            pixel_counts = get_room_pixel_counts(room_id)
             print(f"[SocketIO] Sending sync to {request.sid}: {len(players)} players, {len(room.get('pixels', []))} pixels")
             emit('sync', {
                 'pixels': room.get('pixels', []),
-                'players': players
+                'players': players,
+                'pixelCounts': pixel_counts
             }, room=request.sid)
 
 @socketio.on('leave')
@@ -260,6 +285,8 @@ def on_pixel_update(data):
     room_id = data.get('roomId')
     pixel_index = data.get('pixelIndex')
     pixel = data.get('pixel')
+    timestamp = data.get('timestamp', 0)
+    user_id = data.get('userId')
     
     if room_id is not None and pixel_index is not None and pixel:
         room_id = str(room_id)
@@ -267,19 +294,114 @@ def on_pixel_update(data):
             room = rooms_db[room_id]
             pixels = room.get('pixels', [])
             if 0 <= pixel_index < len(pixels):
-                pixels[pixel_index] = {
-                    'color': pixel['color'],
-                    'shape': pixel['shape']
-                }
-                room['pixels'] = pixels
-                save_data()
+                current_pixel = pixels[pixel_index]
+                current_timestamp = current_pixel.get('modifiedAt', 0)
                 
-                print(f"[SocketIO] Pixel {pixel_index} updated in room {room_id} by {request.sid}")
-                
-                emit('pixel_update', {
-                    'pixelIndex': pixel_index,
-                    'pixel': pixel
-                }, room=room_id, skip_sid=request.sid)
+                if timestamp >= current_timestamp:
+                    pixels[pixel_index] = {
+                        'color': pixel['color'],
+                        'shape': pixel['shape'],
+                        'modifiedAt': timestamp,
+                        'modifiedBy': user_id
+                    }
+                    room['pixels'] = pixels
+                    save_data()
+                    
+                    new_count = 0
+                    if user_id:
+                        new_count = increment_player_pixel_count(room_id, user_id)
+                    
+                    print(f"[SocketIO] Pixel {pixel_index} updated in room {room_id} by {user_id}, timestamp: {timestamp}, count: {new_count}")
+                    
+                    emit('pixel_update', {
+                        'pixelIndex': pixel_index,
+                        'pixel': pixels[pixel_index],
+                        'userId': user_id
+                    }, room=room_id, skip_sid=request.sid)
+                    
+                    if user_id:
+                        emit('pixel_count_update', {
+                            'userId': user_id,
+                            'count': new_count
+                        }, room=room_id)
+                else:
+                    print(f"[SocketIO] Pixel {pixel_index} update ignored - newer version exists. Current: {current_timestamp}, Received: {timestamp}")
+
+@app.route('/api/rooms/<room_id>/export/json', methods=['GET'])
+def export_json(room_id):
+    room_id = str(room_id)
+    if room_id not in rooms_db:
+        return jsonify({'message': '房间不存在'}), 404
+    
+    room = rooms_db[room_id]
+    
+    export_data = {
+        'version': '1.0',
+        'exportedAt': datetime.now().isoformat(),
+        'room': {
+            'id': room.get('id'),
+            'name': room.get('name'),
+            'width': room.get('width'),
+            'height': room.get('height'),
+            'pixelSize': room.get('pixelSize')
+        },
+        'pixels': []
+    }
+    
+    for pixel in room.get('pixels', []):
+        export_data['pixels'].append({
+            'color': pixel['color'],
+            'shape': pixel['shape']
+        })
+    
+    return jsonify(export_data), 200
+
+@app.route('/api/rooms/<room_id>/import/json', methods=['POST'])
+def import_json(room_id):
+    room_id = str(room_id)
+    if room_id not in rooms_db:
+        return jsonify({'message': '房间不存在'}), 404
+    
+    data = request.get_json()
+    if not data or 'pixels' not in data:
+        return jsonify({'message': '无效的导入数据'}), 400
+    
+    room = rooms_db[room_id]
+    current_pixels = room.get('pixels', [])
+    import_pixels = data.get('pixels', [])
+    
+    expected_count = room.get('width', 0) * room.get('height', 0)
+    if len(import_pixels) != len(current_pixels):
+        return jsonify({
+            'message': f'像素数量不匹配。期望: {len(current_pixels)}, 实际: {len(import_pixels)}'
+        }), 400
+    
+    current_time = int(datetime.now().timestamp() * 1000)
+    user_id = data.get('userId')
+    
+    for i, pixel in enumerate(import_pixels):
+        current_pixels[i] = {
+            'color': pixel.get('color', Config.DEFAULT_PIXEL_COLOR),
+            'shape': pixel.get('shape', Config.DEFAULT_PIXEL_SHAPE),
+            'modifiedAt': current_time,
+            'modifiedBy': user_id
+        }
+    
+    room['pixels'] = current_pixels
+    save_data()
+    
+    socketio.emit('sync', {
+        'roomId': room_id,
+        'pixels': current_pixels
+    }, room=room_id)
+    
+    print(f"[API] Room {room_id} imported with {len(import_pixels)} pixels by {user_id}")
+    
+    return jsonify({
+        'success': True,
+        'message': '导入成功',
+        'importedCount': len(import_pixels)
+    }), 200
 
 @socketio.on('disconnect')
 def handle_disconnect():

@@ -11,6 +11,7 @@ ROOMS_FILE = os.path.join(BASE_DIR, 'rooms.json')
 users_db = {}
 rooms_db = {}
 online_players = {}
+player_pixel_counts = {}
 next_user_id = 1
 next_room_id = 1
 guest_counter = 0
@@ -143,6 +144,33 @@ def remove_player_from_room(room_id, user_id):
 def get_room_players(room_id):
     return online_players.get(str(room_id), [])
 
+def get_player_pixel_count(room_id, user_id):
+    room_id = str(room_id)
+    user_id = str(user_id)
+    if room_id not in player_pixel_counts:
+        return 0
+    return player_pixel_counts[room_id].get(user_id, 0)
+
+def increment_player_pixel_count(room_id, user_id):
+    room_id = str(room_id)
+    user_id = str(user_id)
+    if room_id not in player_pixel_counts:
+        player_pixel_counts[room_id] = {}
+    if user_id not in player_pixel_counts[room_id]:
+        player_pixel_counts[room_id][user_id] = 0
+    player_pixel_counts[room_id][user_id] += 1
+    return player_pixel_counts[room_id][user_id]
+
+def get_room_pixel_counts(room_id):
+    room_id = str(room_id)
+    return player_pixel_counts.get(room_id, {})
+
+def reset_player_pixel_count(room_id, user_id):
+    room_id = str(room_id)
+    user_id = str(user_id)
+    if room_id in player_pixel_counts and user_id in player_pixel_counts[room_id]:
+        player_pixel_counts[room_id][user_id] = 0
+
 class User:
     def __init__(self, id, username, password):
         self.id = str(id)
@@ -208,7 +236,9 @@ class Room:
         for _ in range(total_pixels):
             self.pixels.append({
                 'color': Config.DEFAULT_PIXEL_COLOR,
-                'shape': Config.DEFAULT_PIXEL_SHAPE
+                'shape': Config.DEFAULT_PIXEL_SHAPE,
+                'modifiedAt': 0,
+                'modifiedBy': None
             })
     
     def to_dict(self):
