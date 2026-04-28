@@ -2,11 +2,12 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from flask_socketio import SocketIO, emit, join_room, leave_room
 from config import Config
-from models import User, Room, save_data, rooms_db
+from models import User, Room, save_data, rooms_db, shared_artworks_db
 from models import add_player_to_room, remove_player_from_room, get_room_players, get_room_with_players, generate_guest_id
 from models import get_player_pixel_count, increment_player_pixel_count, get_room_pixel_counts, reset_player_pixel_count
 from models import is_room_owner, is_user_banned, ban_user, unban_user, can_user_appeal, submit_appeal, handle_appeal, get_pending_appeals
 from models import toggle_download_restriction, toggle_private, dissolve_room
+from models import SharedArtwork, add_rating, add_comment, get_user_rating
 import json
 from datetime import datetime
 
@@ -748,6 +749,226 @@ def get_banned_users(room_id):
 @socketio.on('disconnect')
 def handle_disconnect():
     print(f"[SocketIO] Client disconnected: {request.sid}")
+
+@app.route('/api/rooms/<room_id>/share', methods=['POST'])
+def share_artwork(room_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    thumbnail = data.get('thumbnail')
+    
+    if not user_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    room_id = str(room_id)
+    user_id = str(user_id)
+    
+    if room_id not in rooms_db:
+        return jsonify({'message': '房间不存在'}), 404
+    
+    room = rooms_db[room_id]
+    
+    if room.get('isDissolved', False):
+        return jsonify({'message': '该房间已解散'}), 403
+    
+    if not is_room_owner(room_id, user_id):
+        return jsonify({'message': '只有房主可以分享作品'}), 403
+    
+    if room.get('isPrivate', False):
+        return jsonify({'message': '请先关闭私密模式再分享作品'}), 400
+    
+    existing_artworks = SharedArtwork.get_by_room_id(room_id)
+    if existing_artworks:
+        return jsonify({
+            'message': '该房间作品已分享到社区',
+            'existingArtwork': existing_artworks[0]
+        }), 400
+    
+    creator_name = room.get('creatorId', '')
+    user_data = User.get_by_id(creator_name)
+    if user_data:
+        creator_name = user_data.get('username', creator_name)
+    
+    artwork = SharedArtwork.create(
+        room_id=room_id,
+        room_name=room.get('name', '未命名作品'),
+        creator_id=room.get('creatorId', ''),
+        creator_name=creator_name,
+        pixels=room.get('pixels', []),
+        width=room.get('width', 32),
+        height=room.get('height', 32),
+        pixel_size=room.get('pixelSize', 16),
+        thumbnail=thumbnail
+    )
+    
+    artwork_dict = artwork.to_dict()
+    
+    print(f"[API] Room {room_id} shared to community by owner {user_id}")
+    
+    return jsonify({
+        'success': True,
+        'message': '作品已成功分享到社区',
+        'artwork': artwork_dict
+    }), 201
+
+@app.route('/api/shared-artworks', methods=['GET'])
+def get_shared_artworks():
+    artworks = SharedArtwork.get_all()
+    
+    result = []
+    for artwork in artworks:
+        result.append({
+            'id': artwork['id'],
+            'roomId': artwork['roomId'],
+            'roomName': artwork['roomName'],
+            'creatorId': artwork['creatorId'],
+            'creatorName': artwork['creatorName'],
+            'width': artwork['width'],
+            'height': artwork['height'],
+            'pixelSize': artwork['pixelSize'],
+            'thumbnail': artwork['thumbnail'],
+            'averageRating': artwork['averageRating'],
+            'ratingCount': artwork['ratingCount'],
+            'commentCount': artwork['commentCount'],
+            'createdAt': artwork['createdAt']
+        })
+    
+    print(f"[API] Get shared artworks: {len(result)} artworks")
+    return jsonify(result), 200
+
+@app.route('/api/shared-artworks/<artwork_id>', methods=['GET'])
+def get_shared_artwork(artwork_id):
+    user_id = request.args.get('userId')
+    
+    artwork = SharedArtwork.get_by_id(artwork_id)
+    
+    if not artwork:
+        return jsonify({'message': '作品不存在'}), 404
+    
+    result = {
+        'id': artwork['id'],
+        'roomId': artwork['roomId'],
+        'roomName': artwork['roomName'],
+        'creatorId': artwork['creatorId'],
+        'creatorName': artwork['creatorName'],
+        'pixels': artwork['pixels'],
+        'width': artwork['width'],
+        'height': artwork['height'],
+        'pixelSize': artwork['pixelSize'],
+        'thumbnail': artwork['thumbnail'],
+        'averageRating': artwork['averageRating'],
+        'ratingCount': artwork['ratingCount'],
+        'commentCount': artwork['commentCount'],
+        'comments': artwork.get('comments', []),
+        'createdAt': artwork['createdAt']
+    }
+    
+    if user_id:
+        user_rating = get_user_rating(artwork_id, user_id)
+        if user_rating:
+            result['myRating'] = user_rating.get('rating')
+        else:
+            result['myRating'] = None
+    
+    print(f"[API] Get shared artwork {artwork_id}")
+    return jsonify(result), 200
+
+@app.route('/api/shared-artworks/<artwork_id>/rate', methods=['POST'])
+def rate_artwork(artwork_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    rating = data.get('rating')
+    username = data.get('username')
+    
+    if not user_id or rating is None:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    try:
+        rating = float(rating)
+        if rating < 1 or rating > 5:
+            raise ValueError()
+    except (TypeError, ValueError):
+        return jsonify({'message': '评分必须在1-5之间'}), 400
+    
+    success, message, rating_data = add_rating(artwork_id, user_id, rating, username)
+    
+    if not success:
+        return jsonify({'message': message}), 400
+    
+    artwork = SharedArtwork.get_by_id(artwork_id)
+    
+    print(f"[API] Artwork {artwork_id} rated {rating} by user {user_id}")
+    
+    return jsonify({
+        'success': True,
+        'message': message,
+        'rating': rating_data,
+        'averageRating': artwork['averageRating'],
+        'ratingCount': artwork['ratingCount']
+    }), 200
+
+@app.route('/api/shared-artworks/<artwork_id>/comment', methods=['POST'])
+def comment_artwork(artwork_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    content = data.get('content')
+    username = data.get('username')
+    
+    if not user_id or not content:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    success, message, comment = add_comment(artwork_id, user_id, content, username)
+    
+    if not success:
+        return jsonify({'message': message}), 400
+    
+    artwork = SharedArtwork.get_by_id(artwork_id)
+    
+    print(f"[API] Artwork {artwork_id} commented by user {user_id}")
+    
+    return jsonify({
+        'success': True,
+        'message': message,
+        'comment': comment,
+        'commentCount': artwork['commentCount']
+    }), 200
+
+@app.route('/api/shared-artworks/<artwork_id>/my-rating', methods=['GET'])
+def get_my_rating(artwork_id):
+    user_id = request.args.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    rating = get_user_rating(artwork_id, user_id)
+    
+    return jsonify({
+        'success': True,
+        'rating': rating.get('rating') if rating else None
+    }), 200
+
+@app.route('/api/rooms/<room_id>/share-status', methods=['GET'])
+def get_share_status(room_id):
+    room_id = str(room_id)
+    
+    if room_id not in rooms_db:
+        return jsonify({'message': '房间不存在'}), 404
+    
+    room = rooms_db[room_id]
+    is_private = room.get('isPrivate', False)
+    
+    existing_artworks = SharedArtwork.get_by_room_id(room_id)
+    is_shared = len(existing_artworks) > 0
+    
+    result = {
+        'isPrivate': is_private,
+        'isShared': is_shared,
+        'canShare': not is_private and not is_shared
+    }
+    
+    if is_shared and existing_artworks:
+        result['artworkId'] = existing_artworks[0]['id']
+    
+    return jsonify(result), 200
 
 if __name__ == '__main__':
     print('=' * 50)

@@ -12,6 +12,10 @@
         <button @click="exportJSON" class="action-btn" :disabled="!canDownload">导出JSON</button>
         <button @click="triggerImport" class="action-btn" :disabled="!canDownload">导入JSON</button>
         <button @click="exportImage" class="action-btn" :disabled="!canDownload">导出图片</button>
+        <button v-if="isOwner" @click="showShareDialog = true" class="action-btn share-btn">
+          <span class="icon">🎨</span>
+          分享到社区
+        </button>
         <button v-if="isOwner" @click="showRoomSettings = true" class="action-btn settings-btn">房间设置</button>
         <button @click="leaveRoom" class="leave-btn">离开房间</button>
         <input 
@@ -251,6 +255,59 @@
         </div>
       </div>
     </div>
+
+    <div v-if="showShareDialog" class="modal-overlay" @click.self="showShareDialog = false">
+      <div class="modal-content share-modal">
+        <div class="modal-header">
+          <h3>分享作品到社区</h3>
+          <button @click="showShareDialog = false" class="close-btn">×</button>
+        </div>
+
+        <div class="share-preview">
+          <h4>作品预览</h4>
+          <div class="preview-wrapper">
+            <canvas ref="sharePreviewCanvas" class="share-preview-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="share-info">
+          <div class="info-item" :class="{ warning: room?.isPrivate }">
+            <span class="label">私密模式:</span>
+            <span class="value">
+              <span v-if="room?.isPrivate" class="warning-text">已开启 (需要关闭才能分享)</span>
+              <span v-else class="success-text">已关闭</span>
+            </span>
+          </div>
+          <div class="info-item" v-if="isShared">
+            <span class="label">分享状态:</span>
+            <span class="value success-text">已分享到社区</span>
+          </div>
+        </div>
+
+        <div v-if="sharingStatus" class="status-message" :class="sharingStatusType">
+          {{ sharingStatus }}
+        </div>
+
+        <div class="modal-actions share-actions">
+          <button v-if="room?.isPrivate" @click="togglePrivateFromShare" class="toggle-private-btn">
+            关闭私密模式
+          </button>
+          <button 
+            v-if="!isShared && !room?.isPrivate" 
+            @click="shareToCommunity" 
+            class="confirm-btn share-confirm-btn"
+          >
+            <span class="icon">🚀</span>
+            分享到社区
+          </button>
+          <button v-if="isShared" @click="goToGallery" class="gallery-btn">
+            <span class="icon">🎨</span>
+            查看分享页面
+          </button>
+          <button @click="showShareDialog = false" class="cancel-btn">关闭</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -285,7 +342,11 @@ export default {
       showBanConfirm: false,
       pendingAppeals: [],
       banTarget: null,
-      banReason: ''
+      banReason: '',
+      showShareDialog: false,
+      isShared: false,
+      artworkId: null,
+      sharingStatus: ''
     }
   },
   computed: {
@@ -308,6 +369,24 @@ export default {
     toolPreviewStyle() {
       return {
         backgroundColor: this.selectedColor
+      }
+    },
+    sharingStatusType() {
+      if (this.sharingStatus.includes('成功') || this.sharingStatus.includes('已')) {
+        return 'success'
+      } else if (this.sharingStatus.includes('失败') || this.sharingStatus.includes('错误')) {
+        return 'error'
+      }
+      return 'info'
+    }
+  },
+  watch: {
+    showShareDialog(newVal) {
+      if (newVal) {
+        this.$nextTick(() => {
+          this.loadShareStatus()
+          this.renderSharePreview()
+        })
       }
     }
   },
@@ -1066,6 +1145,144 @@ export default {
         hour: '2-digit',
         minute: '2-digit'
       })
+    },
+    async loadShareStatus() {
+      try {
+        const response = await axios.get(`/api/rooms/${this.$route.params.id}/share-status`)
+        this.isShared = response.data.isShared
+        this.artworkId = response.data.artworkId || null
+      } catch (err) {
+        console.error('加载分享状态失败:', err)
+      }
+    },
+    renderSharePreview() {
+      const canvas = this.$refs.sharePreviewCanvas
+      if (!canvas || !this.room) return
+      
+      const ctx = canvas.getContext('2d')
+      const pixelSize = 10
+      const gap = 1
+      const borderRadius = 2
+      
+      canvas.width = this.room.width * (pixelSize + gap) + gap * 2
+      canvas.height = this.room.height * (pixelSize + gap) + gap * 2
+      
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      
+      for (let y = 0; y < this.room.height; y++) {
+        for (let x = 0; x < this.room.width; x++) {
+          const index = y * this.room.width + x
+          const pixel = this.pixels[index] || { color: '#e8e8e8', shape: 'rounded' }
+          
+          const px = gap + x * (pixelSize + gap)
+          const py = gap + y * (pixelSize + gap)
+          
+          this.drawPixelToCanvas(ctx, px, py, pixelSize, pixel.color, pixel.shape, borderRadius)
+        }
+      }
+    },
+    drawPixelToCanvas(ctx, x, y, size, color, shape, borderRadius) {
+      ctx.fillStyle = color
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)'
+      ctx.lineWidth = 1
+      
+      switch (shape) {
+        case 'square':
+          ctx.fillRect(x, y, size, size)
+          ctx.strokeRect(x, y, size, size)
+          break
+        case 'circle':
+          ctx.beginPath()
+          ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2)
+          ctx.fill()
+          ctx.stroke()
+          break
+        case 'rounded':
+          const radius = Math.min(borderRadius, size / 4)
+          ctx.beginPath()
+          ctx.moveTo(x + radius, y)
+          ctx.lineTo(x + size - radius, y)
+          ctx.quadraticCurveTo(x + size, y, x + size, y + radius)
+          ctx.lineTo(x + size, y + size - radius)
+          ctx.quadraticCurveTo(x + size, y + size, x + size - radius, y + size)
+          ctx.lineTo(x + radius, y + size)
+          ctx.quadraticCurveTo(x, y + size, x, y + size - radius)
+          ctx.lineTo(x, y + radius)
+          ctx.quadraticCurveTo(x, y, x + radius, y)
+          ctx.closePath()
+          ctx.fill()
+          ctx.stroke()
+          break
+        case 'diamond':
+          ctx.beginPath()
+          ctx.moveTo(x + size / 2, y)
+          ctx.lineTo(x + size, y + size / 2)
+          ctx.lineTo(x + size / 2, y + size)
+          ctx.lineTo(x, y + size / 2)
+          ctx.closePath()
+          ctx.fill()
+          ctx.stroke()
+          break
+      }
+    },
+    generateThumbnail() {
+      const canvas = this.$refs.sharePreviewCanvas
+      if (!canvas) return null
+      return canvas.toDataURL('image/png')
+    },
+    async shareToCommunity() {
+      if (this.room?.isPrivate) {
+        this.sharingStatus = '请先关闭私密模式再分享作品'
+        return
+      }
+      
+      try {
+        const thumbnail = this.generateThumbnail()
+        
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/share`, {
+          userId: this.currentUser.id,
+          thumbnail: thumbnail
+        })
+        
+        if (response.data.success) {
+          this.sharingStatus = '作品已成功分享到社区！'
+          this.isShared = true
+          this.artworkId = response.data.artwork.id
+        }
+      } catch (err) {
+        console.error('分享失败:', err)
+        const message = err.response?.data?.message || '分享失败'
+        this.sharingStatus = message
+        
+        if (err.response?.data?.existingArtwork) {
+          this.isShared = true
+          this.artworkId = err.response.data.existingArtwork.id
+        }
+      }
+    },
+    async togglePrivateFromShare() {
+      try {
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/private`, {
+          operatorId: this.currentUser.id
+        })
+        
+        if (response.data.success) {
+          this.room.isPrivate = response.data.isPrivate
+          if (this.socket) {
+            this.socket.emit('room_settings_update', {
+              roomId: this.$route.params.id,
+              isPrivate: response.data.isPrivate
+            })
+          }
+          this.sharingStatus = response.data.isPrivate ? '私密模式已开启' : '私密模式已关闭'
+        }
+      } catch (err) {
+        console.error('切换私密模式失败:', err)
+        this.sharingStatus = '切换私密模式失败: ' + (err.response?.data?.message || err.message)
+      }
+    },
+    goToGallery() {
+      this.$router.push('/share')
     }
   }
 }
@@ -1775,5 +1992,171 @@ export default {
 .form-group input:focus {
   outline: none;
   border-color: #667eea;
+}
+
+.share-btn {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+  border: none !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.share-btn .icon {
+  font-size: 16px;
+}
+
+.share-modal {
+  max-width: 500px;
+}
+
+.share-preview {
+  margin-bottom: 20px;
+}
+
+.share-preview h4 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 15px;
+}
+
+.preview-wrapper {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.share-preview-canvas {
+  max-width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.share-info {
+  margin-bottom: 15px;
+}
+
+.info-item {
+  display: flex;
+  padding: 12px 15px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.info-item.warning {
+  background: #fff3e0;
+}
+
+.info-item .label {
+  color: #666;
+  font-weight: 500;
+  min-width: 80px;
+}
+
+.info-item .value {
+  color: #333;
+}
+
+.info-item .warning-text {
+  color: #e65100;
+  font-weight: 500;
+}
+
+.info-item .success-text {
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.status-message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.status-message.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-message.error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status-message.info {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toggle-private-btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #ffa726 0%, #ff9800 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.toggle-private-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+}
+
+.share-confirm-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.share-confirm-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.share-confirm-btn .icon {
+  font-size: 16px;
+}
+
+.gallery-btn {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gallery-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+}
+
+.gallery-btn .icon {
+  font-size: 16px;
 }
 </style>

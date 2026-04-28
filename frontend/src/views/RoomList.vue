@@ -17,6 +17,10 @@
     <main class="main-content">
       <div class="actions">
         <button v-if="user" @click="createRoom" class="create-btn">创建房间</button>
+        <button @click="goToShare" class="share-gallery-btn">
+          <span class="icon">🎨</span>
+          作品分享
+        </button>
         <button @click="refreshRooms" class="refresh-btn">刷新</button>
       </div>
 
@@ -135,6 +139,9 @@ export default {
     },
     createRoom() {
       this.$router.push('/create-room')
+    },
+    goToShare() {
+      this.$router.push('/share')
     },
     tryJoinRoom(room) {
       this.selectedRoom = room
@@ -293,17 +300,25 @@ export default {
   margin-bottom: 30px;
 }
 
-.create-btn, .refresh-btn {
+.create-btn, .refresh-btn, .share-gallery-btn {
   padding: 12px 24px;
   border: none;
   border-radius: 8px;
   font-size: 16px;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .create-btn {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.share-gallery-btn {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   color: white;
 }
 
@@ -313,7 +328,7 @@ export default {
   border: 2px solid #e0e0e0;
 }
 
-.create-btn:hover, .refresh-btn:hover {
+.create-btn:hover, .refresh-btn:hover, .share-gallery-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 }

@@ -7,24 +7,29 @@ from config import Config
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 USERS_FILE = os.path.join(BASE_DIR, 'users.json')
 ROOMS_FILE = os.path.join(BASE_DIR, 'rooms.json')
+SHARED_ARTWORKS_FILE = os.path.join(BASE_DIR, 'shared_artworks.json')
 
 users_db = {}
 rooms_db = {}
+shared_artworks_db = {}
 online_players = {}
 player_pixel_counts = {}
 next_user_id = 1
 next_room_id = 1
+next_artwork_id = 1
 guest_counter = 0
 
 def load_data():
-    global users_db, rooms_db, online_players, player_pixel_counts, next_user_id, next_room_id, guest_counter
+    global users_db, rooms_db, shared_artworks_db, online_players, player_pixel_counts, next_user_id, next_room_id, next_artwork_id, guest_counter
     
     users_db = {}
     rooms_db = {}
+    shared_artworks_db = {}
     online_players = {}
     player_pixel_counts = {}
     next_user_id = 1
     next_room_id = 1
+    next_artwork_id = 1
     guest_counter = 0
     
     if os.path.exists(USERS_FILE):
@@ -72,7 +77,19 @@ def load_data():
             print(f"[Warning] Failed to load rooms.json: {e}, starting with empty database")
             rooms_db = {}
     
-    print(f"[Models] Loaded {len(users_db)} users, {len(rooms_db)} rooms")
+    if os.path.exists(SHARED_ARTWORKS_FILE):
+        try:
+            with open(SHARED_ARTWORKS_FILE, 'r', encoding='utf-8') as f:
+                content = f.read().strip()
+                if content:
+                    shared_artworks_db = json.loads(content)
+                if shared_artworks_db:
+                    next_artwork_id = max(int(aid) for aid in shared_artworks_db.keys()) + 1
+        except (json.JSONDecodeError, ValueError) as e:
+            print(f"[Warning] Failed to load shared_artworks.json: {e}, starting with empty database")
+            shared_artworks_db = {}
+    
+    print(f"[Models] Loaded {len(users_db)} users, {len(rooms_db)} rooms, {len(shared_artworks_db)} shared artworks")
 
 def save_data():
     with open(USERS_FILE, 'w', encoding='utf-8') as f:
@@ -85,7 +102,10 @@ def save_data():
     with open(ROOMS_FILE, 'w', encoding='utf-8') as f:
         json.dump(rooms_db, f, ensure_ascii=False, indent=2)
     
-    print(f"[Models] Saved {len(users_db)} users, {len(rooms_db)} rooms, pixel counts: {player_pixel_counts}")
+    with open(SHARED_ARTWORKS_FILE, 'w', encoding='utf-8') as f:
+        json.dump(shared_artworks_db, f, ensure_ascii=False, indent=2)
+    
+    print(f"[Models] Saved {len(users_db)} users, {len(rooms_db)} rooms, {len(shared_artworks_db)} shared artworks, pixel counts: {player_pixel_counts}")
 
 def generate_guest_id():
     global guest_counter
@@ -500,6 +520,166 @@ class Room:
             save_data()
             return True
         return False
+
+
+class SharedArtwork:
+    def __init__(self, id, room_id, room_name, creator_id, creator_name, pixels, width, height, pixel_size, thumbnail=None):
+        self.id = str(id)
+        self.roomId = str(room_id)
+        self.roomName = room_name
+        self.creatorId = str(creator_id)
+        self.creatorName = creator_name
+        self.pixels = pixels
+        self.width = width
+        self.height = height
+        self.pixelSize = pixel_size
+        self.thumbnail = thumbnail
+        self.ratings = []
+        self.comments = []
+        self.createdAt = datetime.now().isoformat()
+    
+    def to_dict(self):
+        total_ratings = len(self.ratings)
+        avg_rating = sum(r['rating'] for r in self.ratings) / total_ratings if total_ratings > 0 else 0
+        
+        return {
+            'id': self.id,
+            'roomId': self.roomId,
+            'roomName': self.roomName,
+            'creatorId': self.creatorId,
+            'creatorName': self.creatorName,
+            'pixels': self.pixels,
+            'width': self.width,
+            'height': self.height,
+            'pixelSize': self.pixelSize,
+            'thumbnail': self.thumbnail,
+            'ratings': self.ratings,
+            'comments': self.comments,
+            'averageRating': round(avg_rating, 1),
+            'ratingCount': total_ratings,
+            'commentCount': len(self.comments),
+            'createdAt': self.createdAt
+        }
+    
+    @staticmethod
+    def create(room_id, room_name, creator_id, creator_name, pixels, width, height, pixel_size, thumbnail=None):
+        global next_artwork_id
+        
+        artwork = SharedArtwork(
+            next_artwork_id,
+            room_id,
+            room_name,
+            creator_id,
+            creator_name,
+            pixels,
+            width,
+            height,
+            pixel_size,
+            thumbnail
+        )
+        
+        shared_artworks_db[artwork.id] = artwork.to_dict()
+        next_artwork_id += 1
+        save_data()
+        
+        print(f"[Models] Created shared artwork {artwork.id}: {room_name}")
+        return artwork
+    
+    @staticmethod
+    def get_by_id(artwork_id):
+        artwork_id = str(artwork_id)
+        if artwork_id in shared_artworks_db:
+            return shared_artworks_db[artwork_id]
+        return None
+    
+    @staticmethod
+    def get_all():
+        result = []
+        for artwork_id in sorted(shared_artworks_db.keys(), key=int, reverse=True):
+            artwork = shared_artworks_db[artwork_id]
+            result.append(artwork)
+        return result
+    
+    @staticmethod
+    def get_by_room_id(room_id):
+        room_id = str(room_id)
+        result = []
+        for artwork_id in shared_artworks_db:
+            artwork = shared_artworks_db[artwork_id]
+            if artwork.get('roomId') == room_id:
+                result.append(artwork)
+        return result
+
+
+def add_rating(artwork_id, user_id, rating, username=None):
+    artwork_id = str(artwork_id)
+    user_id = str(user_id)
+    
+    if artwork_id not in shared_artworks_db:
+        return False, '作品不存在', None
+    
+    artwork = shared_artworks_db[artwork_id]
+    
+    existing_rating = None
+    for r in artwork['ratings']:
+        if r['userId'] == user_id:
+            existing_rating = r
+            break
+    
+    rating_data = {
+        'userId': user_id,
+        'username': username or f"用户{user_id}",
+        'rating': rating,
+        'ratedAt': datetime.now().isoformat()
+    }
+    
+    if existing_rating:
+        existing_rating.update(rating_data)
+    else:
+        artwork['ratings'].append(rating_data)
+    
+    save_data()
+    return True, '评分成功', rating_data
+
+
+def add_comment(artwork_id, user_id, content, username=None):
+    artwork_id = str(artwork_id)
+    user_id = str(user_id)
+    
+    if artwork_id not in shared_artworks_db:
+        return False, '作品不存在', None
+    
+    if not content or not content.strip():
+        return False, '评论内容不能为空', None
+    
+    artwork = shared_artworks_db[artwork_id]
+    
+    comment = {
+        'id': str(uuid.uuid4())[:8],
+        'userId': user_id,
+        'username': username or f"用户{user_id}",
+        'content': content.strip(),
+        'createdAt': datetime.now().isoformat()
+    }
+    
+    artwork['comments'].append(comment)
+    save_data()
+    
+    return True, '评论成功', comment
+
+
+def get_user_rating(artwork_id, user_id):
+    artwork_id = str(artwork_id)
+    user_id = str(user_id)
+    
+    if artwork_id not in shared_artworks_db:
+        return None
+    
+    artwork = shared_artworks_db[artwork_id]
+    for r in artwork.get('ratings', []):
+        if r['userId'] == user_id:
+            return r
+    return None
 
 
 load_data()
