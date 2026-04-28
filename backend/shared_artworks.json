@@ -623,6 +623,12 @@
         "username": "222",
         "rating": 5.0,
         "ratedAt": "2026-04-28T14:37:12.437404"
+      },
+      {
+        "userId": "3",
+        "username": "333",
+        "rating": 1.0,
+        "ratedAt": "2026-04-28T15:15:38.588829"
       }
     ],
     "comments": [
@@ -641,9 +647,9 @@
         "createdAt": "2026-04-28T14:37:15.372615"
       }
     ],
-    "averageRating": 0,
-    "ratingCount": 0,
-    "commentCount": 0,
+    "averageRating": 3.7,
+    "ratingCount": 3,
+    "commentCount": 2,
     "createdAt": "2026-04-28T14:28:15.840251"
   }
 }

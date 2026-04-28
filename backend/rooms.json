@@ -286,10 +286,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#FF0000",
-        "shape": "diamond",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777360548477,
+        "modifiedBy": "3"
       },
       {
         "color": "#FF0000",
@@ -616,7 +616,8 @@
       "guest_1_ba616e02": 1,
       "guest_1_3c35b960": 14,
       "guest_3_e6fb5117": 6,
-      "guest_1_dc23d67c": 3
+      "guest_1_dc23d67c": 3,
+      "3": 1
     },
     "bannedUsers": {
       "guest_2_6610ed19": {

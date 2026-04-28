@@ -83,6 +83,19 @@ def load_data():
                 content = f.read().strip()
                 if content:
                     shared_artworks_db = json.loads(content)
+                
+                for artwork_id in shared_artworks_db:
+                    artwork = shared_artworks_db[artwork_id]
+                    ratings = artwork.get('ratings', [])
+                    comments = artwork.get('comments', [])
+                    
+                    total_ratings = len(ratings)
+                    avg_rating = sum(r['rating'] for r in ratings) / total_ratings if total_ratings > 0 else 0
+                    
+                    artwork['averageRating'] = round(avg_rating, 1)
+                    artwork['ratingCount'] = total_ratings
+                    artwork['commentCount'] = len(comments)
+                
                 if shared_artworks_db:
                     next_artwork_id = max(int(aid) for aid in shared_artworks_db.keys()) + 1
         except (json.JSONDecodeError, ValueError) as e:
@@ -638,6 +651,11 @@ def add_rating(artwork_id, user_id, rating, username=None):
     else:
         artwork['ratings'].append(rating_data)
     
+    total_ratings = len(artwork['ratings'])
+    avg_rating = sum(r['rating'] for r in artwork['ratings']) / total_ratings if total_ratings > 0 else 0
+    artwork['averageRating'] = round(avg_rating, 1)
+    artwork['ratingCount'] = total_ratings
+    
     save_data()
     return True, '评分成功', rating_data
 
@@ -663,6 +681,7 @@ def add_comment(artwork_id, user_id, content, username=None):
     }
     
     artwork['comments'].append(comment)
+    artwork['commentCount'] = len(artwork['comments'])
     save_data()
     
     return True, '评论成功', comment
