@@ -635,6 +635,17 @@ export default {
         this.$router.push('/rooms')
       })
       
+      this.socket.on('user_kicked', (data) => {
+        if (data.userId === String(this.currentUser.id)) {
+          let message = '您已被房主踢出房间'
+          if (data.reason) {
+            message += `\n原因: ${data.reason}`
+          }
+          alert(message)
+          this.leaveRoom()
+        }
+      })
+      
       this.socket.on('connect_error', (error) => {
         console.error('Socket.IO连接错误:', error)
       })

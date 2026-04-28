@@ -504,6 +504,12 @@ def kick_user(room_id):
         'userId': str(target_user_id)
     }, room=room_id)
     
+    socketio.emit('user_kicked', {
+        'roomId': room_id,
+        'userId': str(target_user_id),
+        'reason': reason
+    }, room=room_id)
+    
     print(f"[API] User {target_user_id} kicked from room {room_id} by owner {operator_id}")
     return jsonify({
         'success': True,

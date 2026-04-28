@@ -10,10 +10,10 @@
     "players": [],
     "pixels": [
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777342450731,
+        "modifiedBy": "guest_1_3c35b960"
       },
       {
         "color": "#e8e8e8",
@@ -70,10 +70,64 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777342450704,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342450667,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342450637,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342450588,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342442213,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342442082,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342441957,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342443994,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342444091,
+        "modifiedBy": "guest_1_3c35b960"
+      },
+      {
+        "color": "#333333",
+        "shape": "rounded",
+        "modifiedAt": 1777342444315,
+        "modifiedBy": "guest_1_3c35b960"
       },
       {
         "color": "#e8e8e8",
@@ -94,64 +148,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
-      },
-      {
-        "color": "#e8e8e8",
-        "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777343134343,
+        "modifiedBy": "guest_3_e6fb5117"
       },
       {
         "color": "#FFFFFF",
@@ -184,10 +184,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777342444419,
+        "modifiedBy": "guest_1_3c35b960"
       },
       {
         "color": "#e8e8e8",
@@ -208,10 +208,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777343134404,
+        "modifiedBy": "guest_3_e6fb5117"
       },
       {
         "color": "#FF0000",
@@ -244,10 +244,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777342444497,
+        "modifiedBy": "guest_1_3c35b960"
       },
       {
         "color": "#e8e8e8",
@@ -268,10 +268,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777343134482,
+        "modifiedBy": "guest_3_e6fb5117"
       },
       {
         "color": "#FF0000",
@@ -304,10 +304,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777342444672,
+        "modifiedBy": "guest_1_3c35b960"
       },
       {
         "color": "#e8e8e8",
@@ -328,10 +328,10 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777343134634,
+        "modifiedBy": "guest_3_e6fb5117"
       },
       {
         "color": "#e8e8e8",
@@ -388,15 +388,15 @@
         "modifiedBy": "1"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
-        "modifiedBy": "1"
+        "modifiedAt": 1777343134945,
+        "modifiedBy": "guest_3_e6fb5117"
       },
       {
-        "color": "#e8e8e8",
+        "color": "#333333",
         "shape": "rounded",
-        "modifiedAt": 1777278947301,
+        "modifiedAt": 1777342390223,
         "modifiedBy": "1"
       },
       {
@@ -612,9 +612,19 @@
     ],
     "created_at": "2026-04-27T11:40:55.851861",
     "pixelCounts": {
-      "1": 12,
-      "guest_1_ba616e02": 1
-    }
+      "1": 13,
+      "guest_1_ba616e02": 1,
+      "guest_1_3c35b960": 14,
+      "guest_3_e6fb5117": 6
+    },
+    "bannedUsers": {
+      "guest_2_6610ed19": {
+        "reason": "",
+        "bannedAt": "2026-04-28T10:25:05.814702"
+      }
+    },
+    "isDownloadRestricted": true,
+    "isPrivate": false
   },
   "2": {
     "id": "2",
