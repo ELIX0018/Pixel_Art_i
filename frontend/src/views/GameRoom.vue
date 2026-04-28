@@ -4,11 +4,15 @@
       <div class="room-info">
         <h1>{{ room?.name }}</h1>
         <span class="room-size">{{ room?.width }} x {{ room?.height }}</span>
+        <span v-if="isOwner" class="owner-badge">房主</span>
+        <span v-if="room?.isPrivate" class="private-badge">私密</span>
+        <span v-if="room?.isDownloadRestricted" class="restricted-badge">下载限制</span>
       </div>
       <div class="actions">
-        <button @click="exportJSON" class="action-btn">导出JSON</button>
-        <button @click="triggerImport" class="action-btn">导入JSON</button>
-        <button @click="exportImage" class="action-btn">导出图片</button>
+        <button @click="exportJSON" class="action-btn" :disabled="!canDownload">导出JSON</button>
+        <button @click="triggerImport" class="action-btn" :disabled="!canDownload">导入JSON</button>
+        <button @click="exportImage" class="action-btn" :disabled="!canDownload">导出图片</button>
+        <button v-if="isOwner" @click="showRoomSettings = true" class="action-btn settings-btn">房间设置</button>
         <button @click="leaveRoom" class="leave-btn">离开房间</button>
         <input 
           type="file" 
@@ -35,7 +39,14 @@
 
       <div class="toolbar">
         <div class="tool-section">
-          <h3>在线用户 ({{ room?.players?.length || 0 }}/5)</h3>
+          <div class="section-header">
+            <h3>在线用户 ({{ room?.players?.length || 0 }}/5)</h3>
+            <div v-if="isOwner" class="owner-actions">
+              <button @click="loadPendingAppeals" class="appeals-btn" :title="'待处理申诉 (' + pendingAppeals.length + ')'">
+                📋 <span v-if="pendingAppeals.length > 0" class="badge">{{ pendingAppeals.length }}</span>
+              </button>
+            </div>
+          </div>
           <div class="user-list">
             <div 
               v-for="player in room?.players" 
@@ -47,6 +58,18 @@
               <span class="username">{{ player.username }}</span>
               <span class="pixel-count" title="已修改色块数">{{ pixelCounts[String(player.id)] || 0 }}</span>
               <span v-if="player.id === currentUser?.id" class="you">(你)</span>
+              <div v-if="isOwner && player.id !== currentUser?.id" class="user-actions">
+                <button 
+                  @click="kickUser(player)" 
+                  class="action-icon" 
+                  title="踢出"
+                >👋</button>
+                <button 
+                  @click="banUser(player)" 
+                  class="action-icon ban" 
+                  title="封禁"
+                >🚫</button>
+              </div>
             </div>
           </div>
         </div>
@@ -112,6 +135,122 @@
         </div>
       </div>
     </main>
+
+    <div v-if="showRoomSettings" class="modal-overlay" @click.self="showRoomSettings = false">
+      <div class="modal-content settings-modal">
+        <div class="modal-header">
+          <h3>房间设置</h3>
+          <button @click="showRoomSettings = false" class="close-btn">×</button>
+        </div>
+        
+        <div class="settings-section">
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>私密房间</h4>
+              <p class="setting-desc">开启后，只有房主可以进入房间</p>
+            </div>
+            <div class="setting-toggle">
+              <button 
+                @click="togglePrivate()" 
+                :class="{ active: room?.isPrivate }"
+                class="toggle-btn"
+              >
+                <span class="toggle-slider"></span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>限制下载</h4>
+              <p class="setting-desc">开启后，除房主外其他人无法下载作品</p>
+            </div>
+            <div class="setting-toggle">
+              <button 
+                @click="toggleDownloadRestriction()" 
+                :class="{ active: room?.isDownloadRestricted }"
+                class="toggle-btn"
+              >
+                <span class="toggle-slider"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="danger-zone">
+          <h4>危险操作</h4>
+          <button @click="confirmDissolve" class="danger-btn">解散房间</button>
+          <p class="danger-desc">解散后无法再进行创作或加入房间，且房间记录删除</p>
+        </div>
+        
+        <div class="modal-actions">
+          <button @click="showRoomSettings = false" class="cancel-btn">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="showAppealsPanel" class="modal-overlay" @click.self="showAppealsPanel = false">
+      <div class="modal-content appeals-modal">
+        <div class="modal-header">
+          <h3>待处理申诉 ({{ pendingAppeals.length }})</h3>
+          <button @click="showAppealsPanel = false" class="close-btn">×</button>
+        </div>
+        
+        <div v-if="pendingAppeals.length === 0" class="empty-appeals">
+          <p>暂无待处理申诉</p>
+        </div>
+        
+        <div v-else class="appeals-list">
+          <div v-for="appeal in pendingAppeals" :key="appeal.id" class="appeal-item">
+            <div class="appeal-info">
+              <div class="appeal-header">
+                <span class="appeal-user">{{ appeal.displayName }}</span>
+                <span class="appeal-time">{{ formatTime(appeal.createdAt) }}</span>
+              </div>
+              <p class="appeal-reason">{{ appeal.reason }}</p>
+            </div>
+            <div class="appeal-actions">
+              <button @click="approveAppeal(appeal)" class="approve-btn">同意</button>
+              <button @click="rejectAppeal(appeal)" class="reject-btn">拒绝</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-actions">
+          <button @click="showAppealsPanel = false" class="cancel-btn">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="showConfirmDissolve" class="modal-overlay" @click.self="showConfirmDissolve = false">
+      <div class="modal-content confirm-modal">
+        <h3>确认解散房间？</h3>
+        <p>此操作不可逆。解散后所有用户将被踢出，房间记录将被删除。</p>
+        <div class="modal-actions">
+          <button @click="showConfirmDissolve = false" class="cancel-btn">取消</button>
+          <button @click="dissolveRoom" class="danger-btn">确认解散</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="showBanConfirm" class="modal-overlay" @click.self="showBanConfirm = false">
+      <div class="modal-content confirm-modal">
+        <h3>确认封禁 {{ banTarget?.username }}？</h3>
+        <p>封禁后该用户将无法再加入此房间，除非您手动解禁。</p>
+        <div class="form-group">
+          <label>封禁原因（可选）</label>
+          <input 
+            type="text" 
+            v-model="banReason" 
+            placeholder="请输入封禁原因..."
+          />
+        </div>
+        <div class="modal-actions">
+          <button @click="showBanConfirm = false" class="cancel-btn">取消</button>
+          <button @click="confirmBan" class="danger-btn">确认封禁</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -137,7 +276,16 @@ export default {
       syncInterval: null,
       lastPixelsHash: '',
       playerColors: {},
-      pixelCounts: {}
+      pixelCounts: {},
+      isOwner: false,
+      canDownload: true,
+      showRoomSettings: false,
+      showAppealsPanel: false,
+      showConfirmDissolve: false,
+      showBanConfirm: false,
+      pendingAppeals: [],
+      banTarget: null,
+      banReason: ''
     }
   },
   computed: {
@@ -214,8 +362,15 @@ export default {
     async loadRoom() {
       try {
         const roomId = this.$route.params.id
-        const response = await axios.get(`/api/rooms/${roomId}`)
+        const response = await axios.get(`/api/rooms/${roomId}?userId=${this.currentUser.id}`)
         this.room = response.data
+        
+        this.isOwner = String(this.room.creatorId) === String(this.currentUser.id)
+        this.canDownload = this.isOwner || !this.room.isDownloadRestricted
+        
+        if (this.isOwner) {
+          await this.loadPendingAppeals()
+        }
         
         const totalPixels = this.room.width * this.room.height
         if (!this.room.pixels || this.room.pixels.length < totalPixels) {
@@ -238,7 +393,8 @@ export default {
         }
       } catch (err) {
         console.error('加载房间失败:', err)
-        alert('加载房间失败')
+        const message = err.response?.data?.message || '加载房间失败'
+        alert(message)
         this.$router.push('/rooms')
       }
     },
@@ -462,6 +618,21 @@ export default {
           this.room.players = this.room.players.filter(p => p.id !== data.userId)
           this.initPlayerColors()
         }
+      })
+      
+      this.socket.on('room_settings_update', (data) => {
+        if (data.isDownloadRestricted !== undefined) {
+          this.room.isDownloadRestricted = data.isDownloadRestricted
+          this.canDownload = this.isOwner || !this.room.isDownloadRestricted
+        }
+        if (data.isPrivate !== undefined) {
+          this.room.isPrivate = data.isPrivate
+        }
+      })
+      
+      this.socket.on('room_dissolved', (data) => {
+        alert('房间已被房主解散')
+        this.$router.push('/rooms')
       })
       
       this.socket.on('connect_error', (error) => {
@@ -727,6 +898,163 @@ export default {
           ctx.stroke()
           break
       }
+    },
+    async kickUser(player) {
+      if (!confirm(`确定要踢出用户 ${player.username} 吗？`)) {
+        return
+      }
+      
+      try {
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/kick`, {
+          operatorId: this.currentUser.id,
+          targetUserId: player.id
+        })
+        
+        if (response.data.success) {
+          alert(`用户 ${player.username} 已被踢出房间`)
+        }
+      } catch (err) {
+        console.error('踢出用户失败:', err)
+        alert('踢出用户失败: ' + (err.response?.data?.message || err.message))
+      }
+    },
+    banUser(player) {
+      this.banTarget = player
+      this.banReason = ''
+      this.showBanConfirm = true
+    },
+    async confirmBan() {
+      try {
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/ban`, {
+          operatorId: this.currentUser.id,
+          targetUserId: this.banTarget.id,
+          reason: this.banReason
+        })
+        
+        if (response.data.success) {
+          alert(`用户 ${this.banTarget.username} 已被封禁`)
+        }
+      } catch (err) {
+        console.error('封禁用户失败:', err)
+        alert('封禁用户失败: ' + (err.response?.data?.message || err.message))
+      } finally {
+        this.showBanConfirm = false
+        this.banTarget = null
+        this.banReason = ''
+      }
+    },
+    async togglePrivate() {
+      try {
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/private`, {
+          operatorId: this.currentUser.id
+        })
+        
+        if (response.data.success) {
+          this.room.isPrivate = response.data.isPrivate
+        }
+      } catch (err) {
+        console.error('切换私密房间失败:', err)
+        alert('切换私密房间失败: ' + (err.response?.data?.message || err.message))
+      }
+    },
+    async toggleDownloadRestriction() {
+      try {
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/download-restriction`, {
+          operatorId: this.currentUser.id
+        })
+        
+        if (response.data.success) {
+          this.room.isDownloadRestricted = response.data.isDownloadRestricted
+          this.canDownload = this.isOwner || !this.room.isDownloadRestricted
+        }
+      } catch (err) {
+        console.error('切换下载限制失败:', err)
+        alert('切换下载限制失败: ' + (err.response?.data?.message || err.message))
+      }
+    },
+    confirmDissolve() {
+      this.showConfirmDissolve = true
+    },
+    async dissolveRoom() {
+      if (!confirm('确定要解散房间吗？此操作不可逆！')) {
+        return
+      }
+      
+      try {
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/dissolve`, {
+          operatorId: this.currentUser.id
+        })
+        
+        if (response.data.success) {
+          alert('房间已解散')
+          this.$router.push('/rooms')
+        }
+      } catch (err) {
+        console.error('解散房间失败:', err)
+        alert('解散房间失败: ' + (err.response?.data?.message || err.message))
+      } finally {
+        this.showConfirmDissolve = false
+      }
+    },
+    async loadPendingAppeals() {
+      if (!this.isOwner) return
+      
+      try {
+        const response = await axios.get(`/api/rooms/${this.$route.params.id}/appeals/pending`, {
+          params: { operatorId: this.currentUser.id }
+        })
+        
+        if (response.data.success) {
+          this.pendingAppeals = response.data.appeals || []
+        }
+      } catch (err) {
+        console.error('加载申诉失败:', err)
+      }
+      
+      this.showAppealsPanel = true
+    },
+    async approveAppeal(appeal) {
+      try {
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/appeals/${appeal.id}/handle`, {
+          operatorId: this.currentUser.id,
+          action: 'approved'
+        })
+        
+        if (response.data.success) {
+          alert('已同意该申诉，用户可以重新加入房间')
+          this.pendingAppeals = this.pendingAppeals.filter(a => a.id !== appeal.id)
+        }
+      } catch (err) {
+        console.error('处理申诉失败:', err)
+        alert('处理申诉失败: ' + (err.response?.data?.message || err.message))
+      }
+    },
+    async rejectAppeal(appeal) {
+      try {
+        const response = await axios.post(`/api/rooms/${this.$route.params.id}/appeals/${appeal.id}/handle`, {
+          operatorId: this.currentUser.id,
+          action: 'rejected'
+        })
+        
+        if (response.data.success) {
+          alert('已拒绝该申诉')
+          this.pendingAppeals = this.pendingAppeals.filter(a => a.id !== appeal.id)
+        }
+      } catch (err) {
+        console.error('处理申诉失败:', err)
+        alert('处理申诉失败: ' + (err.response?.data?.message || err.message))
+      }
+    },
+    formatTime(isoString) {
+      if (!isoString) return ''
+      const date = new Date(isoString)
+      return date.toLocaleString('zh-CN', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      })
     }
   }
 }
@@ -1026,5 +1354,415 @@ export default {
 .current-tool span {
   font-size: 14px;
   color: #666;
+}
+
+.owner-badge {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.private-badge {
+  background: linear-gradient(135deg, #ffa726 0%, #ff9800 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.restricted-badge {
+  background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.settings-btn {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.section-header h3 {
+  margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.owner-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.appeals-btn {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.appeals-btn:hover {
+  background: #f0f0f0;
+}
+
+.appeals-btn .badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ff4757;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 16px;
+  text-align: center;
+}
+
+.user-item .user-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.action-icon {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.action-icon:hover {
+  background: #e0e0e0;
+}
+
+.action-icon.ban:hover {
+  background: #ffebee;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 20px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+.settings-modal {
+  max-width: 450px;
+}
+
+.settings-section {
+  margin-bottom: 20px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.setting-info h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+  font-size: 15px;
+}
+
+.setting-desc {
+  margin: 0;
+  color: #666;
+  font-size: 12px;
+}
+
+.toggle-btn {
+  width: 50px;
+  height: 28px;
+  background: #e0e0e0;
+  border: none;
+  border-radius: 14px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  padding: 0;
+}
+
+.toggle-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  transition: left 0.3s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-btn.active .toggle-slider {
+  left: 25px;
+}
+
+.danger-zone {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.danger-zone h4 {
+  margin: 0 0 10px 0;
+  color: #d32f2f;
+  font-size: 14px;
+}
+
+.danger-btn {
+  background: linear-gradient(135deg, #ff4757 0%, #c0392b 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.danger-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(255, 71, 87, 0.4);
+}
+
+.danger-desc {
+  margin: 8px 0 0 0;
+  color: #999;
+  font-size: 12px;
+}
+
+.confirm-modal {
+  text-align: center;
+  max-width: 400px;
+}
+
+.confirm-modal h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 20px;
+}
+
+.confirm-modal p {
+  color: #666;
+  margin: 0 0 20px 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.cancel-btn {
+  padding: 10px 24px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  color: #666;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #f0f0f0;
+}
+
+.appeals-modal {
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.empty-appeals {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+.appeals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.appeal-item {
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 4px solid #ffa726;
+}
+
+.appeal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.appeal-user {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.appeal-time {
+  font-size: 12px;
+  color: #999;
+}
+
+.appeal-reason {
+  margin: 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.appeal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.approve-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: transform 0.2s;
+}
+
+.approve-btn:hover {
+  transform: translateY(-1px);
+}
+
+.reject-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: transform 0.2s;
+}
+
+.reject-btn:hover {
+  transform: translateY(-1px);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #667eea;
 }
 </style>

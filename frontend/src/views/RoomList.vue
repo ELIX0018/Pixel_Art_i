@@ -31,8 +31,12 @@
           <p>尺寸: {{ room.width }} x {{ room.height }}</p>
           <p>色块大小: {{ room.pixelSize }}px</p>
           <p>人数: {{ room.players.length }} / 5</p>
-          <div class="status" :class="room.status">
-            {{ room.status === 'waiting' ? '等待中' : '进行中' }}
+          <div class="room-status">
+            <span class="status" :class="room.status">
+              {{ room.status === 'waiting' ? '等待中' : '进行中' }}
+            </span>
+            <span v-if="room.isPrivate" class="badge private">私密</span>
+            <span v-if="room.isDownloadRestricted" class="badge restricted">下载限制</span>
           </div>
         </div>
 
@@ -65,6 +69,27 @@
         </div>
       </div>
     </div>
+
+    <div v-if="showAppealDialog" class="modal-overlay" @click.self="closeAppealDialog">
+      <div class="modal-content appeal-modal">
+        <h3>提交申诉</h3>
+        <p class="appeal-desc">您已被房主封禁，无法加入此房间。您可以提交申诉给房主。</p>
+        
+        <div class="form-group">
+          <label>申诉理由</label>
+          <textarea 
+            v-model="appealReason" 
+            placeholder="请描述您的申诉理由..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button @click="closeAppealDialog" class="cancel-btn">取消</button>
+          <button @click="submitAppeal" class="confirm-btn" :disabled="!appealReason.trim()">提交申诉</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -78,8 +103,11 @@ export default {
       user: null,
       rooms: [],
       showJoinDialog: false,
+      showAppealDialog: false,
       selectedRoom: null,
-      displayName: ''
+      displayName: '',
+      appealReason: '',
+      lastBannedRoom: null
     }
   },
   async mounted() {
@@ -92,7 +120,11 @@ export default {
   methods: {
     async loadRooms() {
       try {
-        const response = await axios.get('/api/rooms')
+        const params = {}
+        if (this.user) {
+          params.userId = this.user.id
+        }
+        const response = await axios.get('/api/rooms', { params })
         this.rooms = response.data
       } catch (err) {
         console.error('加载房间失败:', err)
@@ -151,10 +183,54 @@ export default {
           this.$router.push(`/room/${this.selectedRoom.id}`)
         }
       } catch (err) {
-        alert(err.response?.data?.message || '加入房间失败')
+        const message = err.response?.data?.message || '加入房间失败'
+        const canAppeal = err.response?.data?.canAppeal
+        
+        if (canAppeal !== undefined) {
+          this.lastBannedRoom = this.selectedRoom
+          this.closeJoinDialog()
+          
+          if (canAppeal) {
+            if (confirm(`${message}\n\n是否要提交申诉？`)) {
+              this.showAppealDialog = true
+            }
+          } else {
+            alert(message + '\n\n您今天已提交过申诉且被拒绝，无法再次申诉。')
+          }
+        } else {
+          alert(message)
+        }
+      }
+    },
+    closeAppealDialog() {
+      this.showAppealDialog = false
+      this.appealReason = ''
+    },
+    async submitAppeal() {
+      if (!this.appealReason.trim()) {
+        return
       }
       
-      this.closeJoinDialog()
+      try {
+        const userId = this.user?.id || localStorage.getItem('guestUser') ? 
+          JSON.parse(localStorage.getItem('guestUser'))?.id : null
+        
+        const displayName = this.user?.username || this.displayName || '访客'
+        
+        const response = await axios.post(`/api/rooms/${this.lastBannedRoom.id}/appeal`, {
+          userId: userId,
+          reason: this.appealReason.trim(),
+          displayName: displayName
+        })
+        
+        if (response.data.success) {
+          alert('申诉已提交，等待房主处理。')
+          this.closeAppealDialog()
+        }
+      } catch (err) {
+        console.error('提交申诉失败:', err)
+        alert('提交申诉失败: ' + (err.response?.data?.message || err.message))
+      }
     },
     logout() {
       localStorage.removeItem('user')
@@ -274,9 +350,16 @@ export default {
   font-size: 14px;
 }
 
+.room-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
 .status {
   display: inline-block;
-  margin-top: 10px;
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -291,6 +374,24 @@ export default {
 .status.playing {
   background: #e3f2fd;
   color: #1565c0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge.private {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.badge.restricted {
+  background: #f3e5f5;
+  color: #7b1fa2;
 }
 
 .empty-state {
@@ -349,7 +450,8 @@ export default {
   font-weight: 500;
 }
 
-.form-group input {
+.form-group input,
+.form-group textarea {
   width: 100%;
   padding: 12px 16px;
   border: 2px solid #e0e0e0;
@@ -357,11 +459,18 @@ export default {
   font-size: 14px;
   transition: border-color 0.3s;
   box-sizing: border-box;
+  font-family: inherit;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group textarea:focus {
   outline: none;
   border-color: #667eea;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
 }
 
 .hint {
@@ -402,5 +511,15 @@ export default {
 
 .cancel-btn:hover, .confirm-btn:hover:not(:disabled) {
   transform: translateY(-1px);
+}
+
+.appeal-modal {
+  max-width: 450px;
+}
+
+.appeal-desc {
+  color: #666;
+  margin: 0 0 20px 0;
+  line-height: 1.6;
 }
 </style>

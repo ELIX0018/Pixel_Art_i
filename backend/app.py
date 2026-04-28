@@ -5,6 +5,8 @@ from config import Config
 from models import User, Room, save_data, rooms_db
 from models import add_player_to_room, remove_player_from_room, get_room_players, get_room_with_players, generate_guest_id
 from models import get_player_pixel_count, increment_player_pixel_count, get_room_pixel_counts, reset_player_pixel_count
+from models import is_room_owner, is_user_banned, ban_user, unban_user, can_user_appeal, submit_appeal, handle_appeal, get_pending_appeals
+from models import toggle_download_restriction, toggle_private, dissolve_room
 import json
 from datetime import datetime
 
@@ -61,7 +63,19 @@ def login():
 def get_rooms():
     rooms = Room.get_all()
     rooms_list = []
+    current_user_id = request.args.get('userId')
+    
     for room in rooms:
+        is_owner = str(room.get('creatorId', '')) == str(current_user_id) if current_user_id else False
+        is_private = room.get('isPrivate', False)
+        is_dissolved = room.get('isDissolved', False)
+        
+        if is_dissolved:
+            continue
+        
+        if is_private and not is_owner:
+            continue
+        
         rooms_list.append({
             'id': room['id'],
             'name': room['name'],
@@ -70,9 +84,12 @@ def get_rooms():
             'pixelSize': room['pixelSize'],
             'creatorId': room['creatorId'],
             'status': 'playing' if len(room.get('players', [])) > 0 else 'waiting',
-            'players': room.get('players', [])
+            'players': room.get('players', []),
+            'isPrivate': room.get('isPrivate', False),
+            'isDownloadRestricted': room.get('isDownloadRestricted', False),
+            'isDissolved': room.get('isDissolved', False)
         })
-    print(f"[API] Get rooms: {len(rooms_list)} rooms")
+    print(f"[API] Get rooms: {len(rooms_list)} rooms (filtered by privacy)")
     for r in rooms_list:
         print(f"  - Room {r['id']}: {r['name']}, players: {len(r['players'])}")
     return jsonify(rooms_list), 200
@@ -110,11 +127,26 @@ def get_room(room_id):
     if not room:
         return jsonify({'message': '房间不存在'}), 404
     
+    user_id = request.args.get('userId')
+    is_owner = str(room.get('creatorId', '')) == str(user_id) if user_id else False
+    
+    if room.get('isDissolved', False):
+        return jsonify({'message': '该房间已解散'}), 403
+    
+    if room.get('isPrivate', False) and not is_owner:
+        return jsonify({'message': '该房间为私密房间，只有房主可进入'}), 403
+    
+    if user_id and is_user_banned(room_id, user_id):
+        return jsonify({
+            'message': '您已被房主封禁，无法进入该房间',
+            'canAppeal': can_user_appeal(room_id, user_id)
+        }), 403
+    
     players = get_room_players(room_id)
     room['players'] = players
     room['status'] = 'playing' if len(players) > 0 else 'waiting'
     
-    print(f"[API] Get room {room_id}: players={len(players)}")
+    print(f"[API] Get room {room_id}: players={len(players)}, isOwner={is_owner}")
     return jsonify(room), 200
 
 @app.route('/api/rooms/<room_id>/state', methods=['GET'])
@@ -157,6 +189,20 @@ def join_room_api(room_id):
     if not room:
         return jsonify({'message': '房间不存在'}), 404
     
+    if room.get('isDissolved', False):
+        return jsonify({'message': '该房间已解散'}), 403
+    
+    is_owner = str(room.get('creatorId', '')) == str(user_id)
+    
+    if room.get('isPrivate', False) and not is_owner:
+        return jsonify({'message': '该房间为私密房间，只有房主可进入'}), 403
+    
+    if is_user_banned(room_id, user_id):
+        return jsonify({
+            'message': '您已被房主封禁，无法加入该房间',
+            'canAppeal': can_user_appeal(room_id, user_id)
+        }), 403
+    
     if not display_name:
         user_data = User.get_by_id(user_id)
         if user_data:
@@ -183,7 +229,8 @@ def join_room_api(room_id):
         'success': True,
         'message': message,
         'player': player_info,
-        'players': players
+        'players': players,
+        'isOwner': is_owner
     }), 200
 
 @app.route('/api/rooms/<room_id>/leave', methods=['POST'])
@@ -435,6 +482,261 @@ def import_json(room_id):
         'success': True,
         'message': '导入成功',
         'importedCount': len(import_pixels)
+    }), 200
+
+@app.route('/api/rooms/<room_id>/kick', methods=['POST'])
+def kick_user(room_id):
+    data = request.get_json()
+    operator_id = data.get('operatorId')
+    target_user_id = data.get('targetUserId')
+    reason = data.get('reason')
+    
+    if not operator_id or not target_user_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以执行此操作'}), 403
+    
+    remove_player_from_room(room_id, target_user_id)
+    
+    socketio.emit('user_left', {
+        'roomId': room_id,
+        'userId': str(target_user_id)
+    }, room=room_id)
+    
+    print(f"[API] User {target_user_id} kicked from room {room_id} by owner {operator_id}")
+    return jsonify({
+        'success': True,
+        'message': '用户已被踢出房间'
+    }), 200
+
+@app.route('/api/rooms/<room_id>/ban', methods=['POST'])
+def ban_user_api(room_id):
+    data = request.get_json()
+    operator_id = data.get('operatorId')
+    target_user_id = data.get('targetUserId')
+    reason = data.get('reason')
+    
+    if not operator_id or not target_user_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以执行此操作'}), 403
+    
+    success, message = ban_user(room_id, target_user_id, reason)
+    
+    if success:
+        socketio.emit('user_left', {
+            'roomId': room_id,
+            'userId': str(target_user_id)
+        }, room=room_id)
+        
+        print(f"[API] User {target_user_id} banned from room {room_id} by owner {operator_id}")
+    
+    return jsonify({
+        'success': success,
+        'message': message
+    }), 200 if success else 400
+
+@app.route('/api/rooms/<room_id>/unban', methods=['POST'])
+def unban_user_api(room_id):
+    data = request.get_json()
+    operator_id = data.get('operatorId')
+    target_user_id = data.get('targetUserId')
+    
+    if not operator_id or not target_user_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以执行此操作'}), 403
+    
+    success, message = unban_user(room_id, target_user_id)
+    
+    print(f"[API] User {target_user_id} unbanned from room {room_id} by owner {operator_id}")
+    return jsonify({
+        'success': success,
+        'message': message
+    }), 200 if success else 400
+
+@app.route('/api/rooms/<room_id>/appeal', methods=['POST'])
+def submit_appeal_api(room_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    reason = data.get('reason')
+    display_name = data.get('displayName')
+    
+    if not user_id or not reason:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    success, message, appeal = submit_appeal(room_id, user_id, reason, display_name)
+    
+    if success:
+        print(f"[API] User {user_id} submitted appeal for room {room_id}")
+    
+    return jsonify({
+        'success': success,
+        'message': message,
+        'appeal': appeal
+    }), 200 if success else 400
+
+@app.route('/api/rooms/<room_id>/appeals/pending', methods=['GET'])
+def get_pending_appeals_api(room_id):
+    operator_id = request.args.get('operatorId')
+    
+    if not operator_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以查看申诉'}), 403
+    
+    pending = get_pending_appeals(room_id)
+    return jsonify({
+        'success': True,
+        'appeals': pending
+    }), 200
+
+@app.route('/api/rooms/<room_id>/appeals/<appeal_id>/handle', methods=['POST'])
+def handle_appeal_api(room_id, appeal_id):
+    data = request.get_json()
+    operator_id = data.get('operatorId')
+    action = data.get('action')
+    
+    if not operator_id or not action:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以处理申诉'}), 403
+    
+    if action not in ['approved', 'rejected']:
+        return jsonify({'message': '无效的操作'}), 400
+    
+    success, message, appeal = handle_appeal(room_id, appeal_id, action)
+    
+    if success:
+        print(f"[API] Appeal {appeal_id} handled by owner {operator_id} with action {action}")
+    
+    return jsonify({
+        'success': success,
+        'message': message,
+        'appeal': appeal
+    }), 200 if success else 400
+
+@app.route('/api/rooms/<room_id>/download-restriction', methods=['POST'])
+def toggle_download_restriction_api(room_id):
+    data = request.get_json()
+    operator_id = data.get('operatorId')
+    
+    if not operator_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以执行此操作'}), 403
+    
+    success, is_restricted = toggle_download_restriction(room_id)
+    
+    if success:
+        print(f"[API] Download restriction for room {room_id} set to {is_restricted} by owner {operator_id}")
+        socketio.emit('room_settings_update', {
+            'roomId': room_id,
+            'isDownloadRestricted': is_restricted
+        }, room=room_id)
+    
+    return jsonify({
+        'success': success,
+        'isDownloadRestricted': is_restricted,
+        'message': '下载限制已更新' if success else '操作失败'
+    }), 200 if success else 400
+
+@app.route('/api/rooms/<room_id>/private', methods=['POST'])
+def toggle_private_api(room_id):
+    data = request.get_json()
+    operator_id = data.get('operatorId')
+    
+    if not operator_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以执行此操作'}), 403
+    
+    success, is_private = toggle_private(room_id)
+    
+    if success:
+        print(f"[API] Room {room_id} privacy set to {is_private} by owner {operator_id}")
+        socketio.emit('room_settings_update', {
+            'roomId': room_id,
+            'isPrivate': is_private
+        }, room=room_id)
+    
+    return jsonify({
+        'success': success,
+        'isPrivate': is_private,
+        'message': '房间私密性已更新' if success else '操作失败'
+    }), 200 if success else 400
+
+@app.route('/api/rooms/<room_id>/dissolve', methods=['POST'])
+def dissolve_room_api(room_id):
+    data = request.get_json()
+    operator_id = data.get('operatorId')
+    
+    if not operator_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以执行此操作'}), 403
+    
+    success, message = dissolve_room(room_id)
+    
+    if success:
+        print(f"[API] Room {room_id} dissolved by owner {operator_id}")
+        socketio.emit('room_dissolved', {
+            'roomId': room_id
+        }, room=room_id)
+    
+    return jsonify({
+        'success': success,
+        'message': message
+    }), 200 if success else 400
+
+@app.route('/api/rooms/<room_id>/can-download', methods=['GET'])
+def check_download_permission(room_id):
+    user_id = request.args.get('userId')
+    
+    room_id = str(room_id)
+    if room_id not in rooms_db:
+        return jsonify({'message': '房间不存在'}), 404
+    
+    room = rooms_db[room_id]
+    is_owner = str(room.get('creatorId', '')) == str(user_id)
+    is_restricted = room.get('isDownloadRestricted', False)
+    
+    can_download = is_owner or not is_restricted
+    
+    return jsonify({
+        'success': True,
+        'canDownload': can_download,
+        'isOwner': is_owner,
+        'isDownloadRestricted': is_restricted
+    }), 200
+
+@app.route('/api/rooms/<room_id>/banned', methods=['GET'])
+def get_banned_users(room_id):
+    operator_id = request.args.get('operatorId')
+    
+    if not operator_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not is_room_owner(room_id, operator_id):
+        return jsonify({'message': '只有房主可以查看封禁列表'}), 403
+    
+    room_id = str(room_id)
+    if room_id not in rooms_db:
+        return jsonify({'message': '房间不存在'}), 404
+    
+    banned_users = rooms_db[room_id].get('bannedUsers', {})
+    
+    return jsonify({
+        'success': True,
+        'bannedUsers': banned_users
     }), 200
 
 @socketio.on('disconnect')
