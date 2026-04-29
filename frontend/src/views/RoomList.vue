@@ -4,6 +4,7 @@
       <h1>像素艺术创作</h1>
       <div class="user-info">
         <template v-if="user">
+          <Notifications />
           <span>欢迎, {{ user.username }}</span>
           <button @click="logout" class="logout-btn">退出登录</button>
         </template>
@@ -17,6 +18,10 @@
     <main class="main-content">
       <div class="actions">
         <button v-if="user" @click="createRoom" class="create-btn">创建房间</button>
+        <button @click="goToPortfolios" class="portfolios-btn">
+          <span class="icon">📁</span>
+          作品集
+        </button>
         <button @click="goToShare" class="share-gallery-btn">
           <span class="icon">🎨</span>
           作品分享
@@ -99,9 +104,13 @@
 
 <script>
 import axios from 'axios'
+import Notifications from '../components/Notifications.vue'
 
 export default {
   name: 'RoomList',
+  components: {
+    Notifications
+  },
   data() {
     return {
       user: null,
@@ -142,6 +151,9 @@ export default {
     },
     goToShare() {
       this.$router.push('/share')
+    },
+    goToPortfolios() {
+      this.$router.push('/portfolios')
     },
     tryJoinRoom(room) {
       this.selectedRoom = room
@@ -300,7 +312,7 @@ export default {
   margin-bottom: 30px;
 }
 
-.create-btn, .refresh-btn, .share-gallery-btn {
+.create-btn, .refresh-btn, .share-gallery-btn, .portfolios-btn {
   padding: 12px 24px;
   border: none;
   border-radius: 8px;
@@ -317,6 +329,11 @@ export default {
   color: white;
 }
 
+.portfolios-btn {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+}
+
 .share-gallery-btn {
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   color: white;
@@ -328,7 +345,7 @@ export default {
   border: 2px solid #e0e0e0;
 }
 
-.create-btn:hover, .refresh-btn:hover, .share-gallery-btn:hover {
+.create-btn:hover, .refresh-btn:hover, .share-gallery-btn:hover, .portfolios-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 }

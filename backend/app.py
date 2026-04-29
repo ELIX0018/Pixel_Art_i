@@ -8,6 +8,8 @@ from models import get_player_pixel_count, increment_player_pixel_count, get_roo
 from models import is_room_owner, is_user_banned, ban_user, unban_user, can_user_appeal, submit_appeal, handle_appeal, get_pending_appeals
 from models import toggle_download_restriction, toggle_private, dissolve_room
 from models import SharedArtwork, add_rating, add_comment, get_user_rating
+from models import Portfolio, PortfolioJoinRequest, Notification
+from models import create_portfolio_update_notification, create_join_request_notification, create_request_result_notification
 import json
 from datetime import datetime
 
@@ -969,6 +971,481 @@ def get_share_status(room_id):
         result['artworkId'] = existing_artworks[0]['id']
     
     return jsonify(result), 200
+
+
+@app.route('/api/portfolios', methods=['GET'])
+def get_portfolios():
+    user_id = request.args.get('userId')
+    filter_type = request.args.get('filter', 'all')
+    
+    portfolios = []
+    
+    if filter_type == 'my' and user_id:
+        portfolios = Portfolio.get_by_creator(user_id)
+    elif filter_type == 'followed' and user_id:
+        portfolios = Portfolio.get_followed_by_user(user_id)
+    else:
+        portfolios = Portfolio.get_all()
+    
+    result = []
+    for portfolio in portfolios:
+        artworks_info = []
+        for artwork_id in portfolio.get('artworkIds', []):
+            artwork = SharedArtwork.get_by_id(artwork_id)
+            if artwork:
+                artworks_info.append({
+                    'id': artwork['id'],
+                    'roomName': artwork['roomName'],
+                    'thumbnail': artwork.get('thumbnail')
+                })
+        
+        result.append({
+            'id': portfolio['id'],
+            'name': portfolio['name'],
+            'description': portfolio['description'],
+            'creatorId': portfolio['creatorId'],
+            'creatorName': portfolio['creatorName'],
+            'artworkCount': len(portfolio.get('artworkIds', [])),
+            'artworks': artworks_info[:3],
+            'followerCount': len(portfolio.get('followerIds', [])),
+            'editorCount': len(portfolio.get('editors', [])),
+            'createdAt': portfolio['createdAt'],
+            'updatedAt': portfolio['updatedAt']
+        })
+    
+    print(f"[API] Get portfolios: {len(result)} portfolios (filter: {filter_type})")
+    return jsonify(result), 200
+
+
+@app.route('/api/portfolios', methods=['POST'])
+def create_portfolio():
+    data = request.get_json()
+    name = data.get('name')
+    description = data.get('description', '')
+    creator_id = data.get('creatorId')
+    
+    if not name or not creator_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    user = User.get_by_id(creator_id)
+    if not user:
+        return jsonify({'message': '用户不存在'}), 404
+    
+    portfolio = Portfolio.create(name, description, creator_id, user.get('username', creator_id))
+    
+    print(f"[API] Created portfolio {portfolio.id}: {name}")
+    return jsonify({
+        'success': True,
+        'message': '作品集创建成功',
+        'portfolio': portfolio.to_dict()
+    }), 201
+
+
+@app.route('/api/portfolios/<portfolio_id>', methods=['GET'])
+def get_portfolio(portfolio_id):
+    portfolio = Portfolio.get_by_id(portfolio_id)
+    
+    if not portfolio:
+        return jsonify({'message': '作品集不存在'}), 404
+    
+    user_id = request.args.get('userId')
+    
+    artworks_info = []
+    for artwork_id in portfolio.get('artworkIds', []):
+        artwork = SharedArtwork.get_by_id(artwork_id)
+        if artwork:
+            artworks_info.append({
+                'id': artwork['id'],
+                'roomId': artwork['roomId'],
+                'roomName': artwork['roomName'],
+                'thumbnail': artwork.get('thumbnail'),
+                'width': artwork['width'],
+                'height': artwork['height'],
+                'averageRating': artwork.get('averageRating'),
+                'ratingCount': artwork.get('ratingCount')
+            })
+    
+    is_following = False
+    can_edit = False
+    is_owner = False
+    
+    if user_id:
+        is_following = user_id in portfolio.get('followerIds', [])
+        can_edit = Portfolio.can_edit(portfolio_id, user_id)
+        is_owner = Portfolio.is_owner(portfolio_id, user_id)
+    
+    result = {
+        'id': portfolio['id'],
+        'name': portfolio['name'],
+        'description': portfolio['description'],
+        'creatorId': portfolio['creatorId'],
+        'creatorName': portfolio['creatorName'],
+        'artworks': artworks_info,
+        'artworkCount': len(artworks_info),
+        'followers': portfolio.get('followerIds', []),
+        'followerCount': len(portfolio.get('followerIds', [])),
+        'editors': portfolio.get('editors', []),
+        'editorCount': len(portfolio.get('editors', [])),
+        'createdAt': portfolio['createdAt'],
+        'updatedAt': portfolio['updatedAt'],
+        'isFollowing': is_following,
+        'canEdit': can_edit,
+        'isOwner': is_owner
+    }
+    
+    print(f"[API] Get portfolio {portfolio_id}")
+    return jsonify(result), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>', methods=['PUT'])
+def update_portfolio(portfolio_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    if not Portfolio.is_owner(portfolio_id, user_id):
+        return jsonify({'message': '只有作品集创建者可以编辑'}), 403
+    
+    update_data = {}
+    if 'name' in data:
+        update_data['name'] = data['name']
+    if 'description' in data:
+        update_data['description'] = data['description']
+    
+    success, result = Portfolio.update(portfolio_id, update_data)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    print(f"[API] Updated portfolio {portfolio_id}")
+    return jsonify({
+        'success': True,
+        'message': '作品集更新成功',
+        'portfolio': result
+    }), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>/artworks', methods=['POST'])
+def add_artwork_to_portfolio(portfolio_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    artwork_id = data.get('artworkId')
+    
+    if not user_id or not artwork_id:
+        return jsonify({'message': '缺少必要参数'}), 400
+    
+    if not Portfolio.can_edit(portfolio_id, user_id):
+        return jsonify({'message': '您没有编辑此作品集的权限'}), 403
+    
+    artwork = SharedArtwork.get_by_id(artwork_id)
+    if not artwork:
+        return jsonify({'message': '作品不存在'}), 404
+    
+    success, result = Portfolio.add_artwork(portfolio_id, artwork_id)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    create_portfolio_update_notification(portfolio_id, artwork.get('roomName', '作品'))
+    
+    print(f"[API] Added artwork {artwork_id} to portfolio {portfolio_id}")
+    return jsonify({
+        'success': True,
+        'message': '作品已添加到作品集',
+        'portfolio': result
+    }), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>/artworks/<artwork_id>', methods=['DELETE'])
+def remove_artwork_from_portfolio(portfolio_id, artwork_id):
+    user_id = request.args.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    if not Portfolio.can_edit(portfolio_id, user_id):
+        return jsonify({'message': '您没有编辑此作品集的权限'}), 403
+    
+    success, result = Portfolio.remove_artwork(portfolio_id, artwork_id)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    print(f"[API] Removed artwork {artwork_id} from portfolio {portfolio_id}")
+    return jsonify({
+        'success': True,
+        'message': '作品已从作品集移除',
+        'portfolio': result
+    }), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>/follow', methods=['POST'])
+def follow_portfolio(portfolio_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    portfolio = Portfolio.get_by_id(portfolio_id)
+    if not portfolio:
+        return jsonify({'message': '作品集不存在'}), 404
+    
+    success, result = Portfolio.follow(portfolio_id, user_id)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    print(f"[API] User {user_id} followed portfolio {portfolio_id}")
+    return jsonify({
+        'success': True,
+        'message': '关注成功',
+        'followerCount': len(result.get('followerIds', []))
+    }), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>/unfollow', methods=['POST'])
+def unfollow_portfolio(portfolio_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    portfolio = Portfolio.get_by_id(portfolio_id)
+    if not portfolio:
+        return jsonify({'message': '作品集不存在'}), 404
+    
+    success, result = Portfolio.unfollow(portfolio_id, user_id)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    print(f"[API] User {user_id} unfollowed portfolio {portfolio_id}")
+    return jsonify({
+        'success': True,
+        'message': '取消关注成功',
+        'followerCount': len(result.get('followerIds', []))
+    }), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>/join-request', methods=['POST'])
+def submit_join_request(portfolio_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    username = data.get('username')
+    message = data.get('message', '')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    portfolio = Portfolio.get_by_id(portfolio_id)
+    if not portfolio:
+        return jsonify({'message': '作品集不存在'}), 404
+    
+    if Portfolio.is_owner(portfolio_id, user_id) or Portfolio.is_editor(portfolio_id, user_id):
+        return jsonify({'message': '您已是该作品集的成员'}), 400
+    
+    user = User.get_by_id(user_id)
+    if not username and user:
+        username = user.get('username', f"用户{user_id}")
+    
+    success, result = PortfolioJoinRequest.create(portfolio_id, user_id, username, message)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    create_join_request_notification(portfolio_id, username)
+    
+    print(f"[API] User {user_id} submitted join request for portfolio {portfolio_id}")
+    return jsonify({
+        'success': True,
+        'message': '申请已提交，等待创建者审批',
+        'request': result
+    }), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>/join-requests', methods=['GET'])
+def get_join_requests(portfolio_id):
+    user_id = request.args.get('userId')
+    status = request.args.get('status', 'pending')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    if not Portfolio.is_owner(portfolio_id, user_id):
+        return jsonify({'message': '只有作品集创建者可以查看申请'}), 403
+    
+    requests = PortfolioJoinRequest.get_by_portfolio(portfolio_id)
+    
+    if status == 'pending':
+        requests = [r for r in requests if r.get('status') == 'pending']
+    elif status == 'all':
+        pass
+    else:
+        requests = [r for r in requests if r.get('status') == status]
+    
+    print(f"[API] Get join requests for portfolio {portfolio_id}: {len(requests)}")
+    return jsonify({
+        'success': True,
+        'requests': requests
+    }), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>/join-requests/<request_id>/approve', methods=['POST'])
+def approve_join_request(portfolio_id, request_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    if not Portfolio.is_owner(portfolio_id, user_id):
+        return jsonify({'message': '只有作品集创建者可以审批申请'}), 403
+    
+    success, result = PortfolioJoinRequest.handle(request_id, 'approved', user_id)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    portfolio = Portfolio.get_by_id(portfolio_id)
+    if portfolio and result:
+        create_request_result_notification(result.get('userId'), portfolio.get('name'), True)
+    
+    print(f"[API] Approved join request {request_id} for portfolio {portfolio_id}")
+    return jsonify({
+        'success': True,
+        'message': '申请已批准',
+        'request': result
+    }), 200
+
+
+@app.route('/api/portfolios/<portfolio_id>/join-requests/<request_id>/reject', methods=['POST'])
+def reject_join_request(portfolio_id, request_id):
+    data = request.get_json()
+    user_id = data.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    if not Portfolio.is_owner(portfolio_id, user_id):
+        return jsonify({'message': '只有作品集创建者可以审批申请'}), 403
+    
+    success, result = PortfolioJoinRequest.handle(request_id, 'rejected', user_id)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    portfolio = Portfolio.get_by_id(portfolio_id)
+    if portfolio and result:
+        create_request_result_notification(result.get('userId'), portfolio.get('name'), False)
+    
+    print(f"[API] Rejected join request {request_id} for portfolio {portfolio_id}")
+    return jsonify({
+        'success': True,
+        'message': '申请已拒绝',
+        'request': result
+    }), 200
+
+
+@app.route('/api/notifications', methods=['GET'])
+def get_notifications():
+    user_id = request.args.get('userId')
+    unread_only = request.args.get('unreadOnly', 'false').lower() == 'true'
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    notifications = Notification.get_by_user(user_id, unread_only=unread_only)
+    
+    print(f"[API] Get notifications for user {user_id}: {len(notifications)}")
+    return jsonify({
+        'success': True,
+        'notifications': notifications
+    }), 200
+
+
+@app.route('/api/notifications/unread-count', methods=['GET'])
+def get_unread_count():
+    user_id = request.args.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    count = Notification.get_unread_count(user_id)
+    
+    print(f"[API] Get unread count for user {user_id}: {count}")
+    return jsonify({
+        'success': True,
+        'count': count
+    }), 200
+
+
+@app.route('/api/notifications/<notification_id>/read', methods=['POST'])
+def mark_notification_read(notification_id):
+    success, result = Notification.mark_as_read(notification_id)
+    
+    if not success:
+        return jsonify({'message': result}), 400
+    
+    print(f"[API] Marked notification {notification_id} as read")
+    return jsonify({
+        'success': True,
+        'message': '已标记为已读',
+        'notification': result
+    }), 200
+
+
+@app.route('/api/notifications/read-all', methods=['POST'])
+def mark_all_notifications_read():
+    data = request.get_json()
+    user_id = data.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    count = Notification.mark_all_as_read(user_id)
+    
+    print(f"[API] Marked {count} notifications as read for user {user_id}")
+    return jsonify({
+        'success': True,
+        'message': f'已标记 {count} 条通知为已读',
+        'count': count
+    }), 200
+
+
+@app.route('/api/user/artworks', methods=['GET'])
+def get_user_artworks():
+    user_id = request.args.get('userId')
+    
+    if not user_id:
+        return jsonify({'message': '缺少用户ID'}), 400
+    
+    all_artworks = SharedArtwork.get_all()
+    user_artworks = []
+    
+    for artwork in all_artworks:
+        if artwork.get('creatorId') == user_id:
+            user_artworks.append({
+                'id': artwork['id'],
+                'roomId': artwork['roomId'],
+                'roomName': artwork['roomName'],
+                'thumbnail': artwork.get('thumbnail'),
+                'width': artwork['width'],
+                'height': artwork['height'],
+                'averageRating': artwork.get('averageRating'),
+                'ratingCount': artwork.get('ratingCount'),
+                'createdAt': artwork.get('createdAt')
+            })
+    
+    print(f"[API] Get user artworks for user {user_id}: {len(user_artworks)}")
+    return jsonify({
+        'success': True,
+        'artworks': user_artworks
+    }), 200
+
 
 if __name__ == '__main__':
     print('=' * 50)
