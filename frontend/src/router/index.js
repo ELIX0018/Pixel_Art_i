@@ -3,6 +3,7 @@ import Login from '../views/Login.vue'
 import RoomList from '../views/RoomList.vue'
 import CreateRoom from '../views/CreateRoom.vue'
 import GameRoom from '../views/GameRoom.vue'
+import ShareGallery from '../views/ShareGallery.vue'
 
 const routes = [
   {
@@ -15,6 +16,12 @@ const routes = [
     path: '/rooms',
     name: 'RoomList',
     component: RoomList,
+    meta: { requiresAuth: false }
+  },
+  {
+    path: '/share',
+    name: 'ShareGallery',
+    component: ShareGallery,
     meta: { requiresAuth: false }
   },
   {
