@@ -4,6 +4,8 @@ import RoomList from '../views/RoomList.vue'
 import CreateRoom from '../views/CreateRoom.vue'
 import GameRoom from '../views/GameRoom.vue'
 import ShareGallery from '../views/ShareGallery.vue'
+import PortfolioList from '../views/PortfolioList.vue'
+import PortfolioDetail from '../views/PortfolioDetail.vue'
 
 const routes = [
   {
@@ -22,6 +24,18 @@ const routes = [
     path: '/share',
     name: 'ShareGallery',
     component: ShareGallery,
+    meta: { requiresAuth: false }
+  },
+  {
+    path: '/portfolios',
+    name: 'PortfolioList',
+    component: PortfolioList,
+    meta: { requiresAuth: false }
+  },
+  {
+    path: '/portfolio/:id',
+    name: 'PortfolioDetail',
+    component: PortfolioDetail,
     meta: { requiresAuth: false }
   },
   {
